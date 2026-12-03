@@ -1,0 +1,9 @@
+.git
+**/__pycache__
+**/*.pyc
+cockpit/node_modules
+cockpit/dist
+**/.venv
+third_party
+data
+pgdata

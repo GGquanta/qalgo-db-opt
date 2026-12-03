@@ -1,0 +1,424 @@
+{
+  "error_source": "t1.fa 与 t3.fb 的边际乘积估错联合连接规模；连接键的单列分布仍由生成过程写成均匀",
+  "n_keys": 50,
+  "hot_keys": 5,
+  "hash_join": "on",
+  "accepted": false,
+  "correlated": {
+    "correlated": true,
+    "card_true": [
+      2046.0,
+      2055.0,
+      18001.0
+    ],
+    "sel_true": [
+      [
+        1.0,
+        0.20033915800339158,
+        9.774628030603058e-06
+      ],
+      [
+        0.20033915800339158,
+        1.0,
+        1.0623902889417741e-05
+      ],
+      [
+        9.774628030603058e-06,
+        1.0623902889417741e-05,
+        1.0
+      ]
+    ],
+    "card_estimate": [
+      2046.0,
+      2055.0,
+      18001.0
+    ],
+    "sel_estimate": [
+      [
+        1.0,
+        0.020007943812982664,
+        0.01996245130945533
+      ],
+      [
+        0.020007943812982664,
+        1.0,
+        0.01994025473848371
+      ],
+      [
+        0.01996245130945533,
+        0.01994025473848371,
+        1.0
+      ]
+    ],
+    "default": {
+      "exec_ms": 142.735,
+      "planning_ms": 0.156,
+      "timed_out": false,
+      "error": "",
+      "hint_ok": null,
+      "count": 141480
+    },
+    "methods": {
+      "simcim_true": {
+        "exec_ms": 143.411,
+        "planning_ms": 0.162,
+        "timed_out": false,
+        "error": "",
+        "hint_ok": true,
+        "count": 141480,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "solver_ms": 3.5584010001912247,
+        "speedup": 0.9952862751113932,
+        "same_count": true,
+        "qubo_energy": -76.0,
+        "n_vars": 12,
+        "model_cost": 842333.5745783054,
+        "repaired": false
+      },
+      "simcim_estimate": {
+        "exec_ms": 26.687,
+        "planning_ms": 0.137,
+        "timed_out": false,
+        "error": "",
+        "hint_ok": true,
+        "count": 141480,
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "solver_ms": 3.163025000503694,
+        "speedup": 5.348484280735939,
+        "same_count": true,
+        "qubo_energy": -61.50999999999998,
+        "n_vars": 12,
+        "model_cost": 1338001.1707432,
+        "repaired": false
+      },
+      "dp_true": {
+        "exec_ms": 26.671,
+        "planning_ms": 0.136,
+        "timed_out": false,
+        "error": "",
+        "hint_ok": true,
+        "count": 141480,
+        "order": [
+          0,
+          2,
+          1
+        ],
+        "solver_ms": null,
+        "model_cost": 361.5745783053341,
+        "speedup": 5.35169284991189,
+        "same_count": true
+      },
+      "dp_estimate": {
+        "exec_ms": 142.203,
+        "planning_ms": 0.162,
+        "timed_out": false,
+        "error": "",
+        "hint_ok": true,
+        "count": 141480,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "solver_ms": null,
+        "model_cost": 686907.1707431999,
+        "speedup": 1.0037411306371877,
+        "same_count": true
+      }
+    },
+    "passed_labels": [],
+    "feasible_true": {
+      "n_vars": 12,
+      "encodings": [
+        {
+          "last": 0,
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "energy": -76.11910000000002,
+          "model_cost": 394.5745783053341,
+          "repaired": false
+        },
+        {
+          "last": 1,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "energy": -76.2751,
+          "model_cost": 361.5745783053341,
+          "repaired": false
+        },
+        {
+          "last": 2,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "energy": -52.0159,
+          "model_cost": 842333.5745783054,
+          "repaired": false
+        }
+      ]
+    },
+    "feasible_estimate": {
+      "n_vars": 12,
+      "encodings": [
+        {
+          "last": 0,
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "energy": -52.542399999999994,
+          "model_cost": 1340414.1707432,
+          "repaired": false
+        },
+        {
+          "last": 1,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "energy": -52.542399999999994,
+          "model_cost": 1338001.1707432,
+          "repaired": false
+        },
+        {
+          "last": 2,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "energy": -61.5959,
+          "model_cost": 686907.1707431999,
+          "repaired": false
+        }
+      ]
+    }
+  },
+  "control": {
+    "correlated": false,
+    "card_true": [
+      2000.0,
+      2000.0,
+      18001.0
+    ],
+    "sel_true": [
+      [
+        1.0,
+        0.01982725,
+        0.01991003277595689
+      ],
+      [
+        0.01982725,
+        1.0,
+        0.020103799788900617
+      ],
+      [
+        0.01991003277595689,
+        0.020103799788900617,
+        1.0
+      ]
+    ],
+    "card_estimate": [
+      2000.0,
+      2000.0,
+      18001.0
+    ],
+    "sel_estimate": [
+      [
+        1.0,
+        0.020008,
+        0.019958863396477972
+      ],
+      [
+        0.020008,
+        1.0,
+        0.019938670073884786
+      ],
+      [
+        0.019958863396477972,
+        0.019938670073884786,
+        1.0
+      ]
+    ],
+    "default": {
+      "exec_ms": 2915.685,
+      "planning_ms": 0.229,
+      "timed_out": false,
+      "error": "",
+      "hint_ok": null,
+      "count": 28578113
+    },
+    "methods": {
+      "simcim_true": {
+        "exec_ms": 4266.687,
+        "planning_ms": 0.33,
+        "timed_out": false,
+        "error": "",
+        "hint_ok": true,
+        "count": 28578113,
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "solver_ms": 4.962537999745109,
+        "speedup": 0.6833604152355212,
+        "same_count": true,
+        "qubo_energy": -61.6816,
+        "n_vars": 12,
+        "model_cost": 1288239.150279047,
+        "repaired": false
+      },
+      "simcim_estimate": {
+        "exec_ms": 4094.098,
+        "planning_ms": 0.23,
+        "timed_out": false,
+        "error": "",
+        "hint_ok": true,
+        "count": 28578113,
+        "order": [
+          2,
+          0,
+          1
+        ],
+        "solver_ms": 5.71789399964473,
+        "speedup": 0.7121678572423035,
+        "same_count": true,
+        "qubo_energy": -61.6816,
+        "n_vars": 12,
+        "model_cost": 1291872.666958097,
+        "repaired": false
+      },
+      "dp_true": {
+        "exec_ms": 2706.703,
+        "planning_ms": 0.255,
+        "timed_out": false,
+        "error": "",
+        "hint_ok": true,
+        "count": 28578113,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "solver_ms": null,
+        "model_cost": 650747.1502790469,
+        "speedup": 1.0772090620951025,
+        "same_count": true
+      },
+      "dp_estimate": {
+        "exec_ms": 2697.506,
+        "planning_ms": 0.268,
+        "timed_out": false,
+        "error": "",
+        "hint_ok": true,
+        "count": 28578113,
+        "order": [
+          0,
+          1,
+          2
+        ],
+        "solver_ms": null,
+        "model_cost": 653345.666958097,
+        "speedup": 1.0808817478070485,
+        "same_count": true
+      }
+    },
+    "passed_labels": [],
+    "feasible_true": {
+      "n_vars": 12,
+      "encodings": [
+        {
+          "last": 0,
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "energy": -52.6471,
+          "model_cost": 1295215.150279047,
+          "repaired": false
+        },
+        {
+          "last": 1,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "energy": -52.6471,
+          "model_cost": 1288239.150279047,
+          "repaired": false
+        },
+        {
+          "last": 2,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "energy": -61.7671,
+          "model_cost": 650747.1502790469,
+          "repaired": false
+        }
+      ]
+    },
+    "feasible_estimate": {
+      "n_vars": 12,
+      "encodings": [
+        {
+          "last": 0,
+          "order": [
+            1,
+            2,
+            0
+          ],
+          "energy": -52.6471,
+          "model_cost": 1291145.666958097,
+          "repaired": false
+        },
+        {
+          "last": 1,
+          "order": [
+            0,
+            2,
+            1
+          ],
+          "energy": -52.6471,
+          "model_cost": 1291872.666958097,
+          "repaired": false
+        },
+        {
+          "last": 2,
+          "order": [
+            0,
+            1,
+            2
+          ],
+          "energy": -61.7671,
+          "model_cost": 653345.666958097,
+          "repaired": false
+        }
+      ]
+    }
+  },
+  "qubo_inspection": "feasible_true 与 qubo_energy 由已保存的基数、选择率和种子 1 重算，没有重跑 SQL。solver_ms 与 exec_ms 仍是原执行。"
+}

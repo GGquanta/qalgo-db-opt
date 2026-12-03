@@ -1,0 +1,14 @@
+{
+  "benchmark": "SYN",
+  "rule": "本机默认执行不低于 10 毫秒，提示生效，结果签名一致，顺序不同于贪心，速度至少是默认的 80%",
+  "queries_total": 12,
+  "defaults_measured": 0,
+  "below_10ms_or_timeout": 0,
+  "participating": 0,
+  "participation_rate": 0.0,
+  "participating_queries": [],
+  "complete": true,
+  "reads": 64,
+  "steps": 80,
+  "seed": 0
+}

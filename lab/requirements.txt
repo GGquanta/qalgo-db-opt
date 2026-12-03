@@ -1,0 +1,8 @@
+numpy>=2.1
+scipy>=1.14
+dimod>=0.12
+dwave-neal>=0.6
+dwave-networkx>=0.8
+networkx>=3.2
+psycopg2-binary>=2.9
+sqlparse>=0.5

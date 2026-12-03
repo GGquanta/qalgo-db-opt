@@ -1,0 +1,54 @@
+{
+  "status": "no_extra_effect",
+  "seed": 1,
+  "budget": 2,
+  "reads": 64,
+  "steps": 80,
+  "qaia_seed": 0,
+  "qaia_algorithm": "bsb",
+  "solver_s": 0.018449987001076806,
+  "indexes": {
+    "greedy": [
+      "li_ship",
+      "li_part"
+    ],
+    "additive_dp": [
+      "li_ship_part",
+      "li_part"
+    ],
+    "qaia": [
+      "li_ship",
+      "li_part"
+    ]
+  },
+  "oracle_indexes": [
+    "li_ship",
+    "li_part"
+  ],
+  "matches_oracle": true,
+  "ms": {
+    "empty": 169.88205300003756,
+    "greedy": 83.39555100246798,
+    "additive_dp": 83.71873698342824,
+    "qaia": 83.39555100246798
+  },
+  "same_rows": {
+    "empty": true,
+    "greedy": true,
+    "additive_dp": true,
+    "qaia": true
+  },
+  "gaps_s": {
+    "additive_dp": 0.0003231859809602611
+  },
+  "profits": [
+    22269.28,
+    25049.300000000003,
+    32181.120000000003,
+    0.0,
+    2727.1900000000023,
+    3578.5899999999965,
+    2671.1900000000023,
+    221.94000000000233
+  ]
+}
