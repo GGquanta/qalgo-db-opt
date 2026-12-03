@@ -1,0 +1,1053 @@
+{
+  "source": "gregrahn/join-order-benchmark schema.sql",
+  "rows_source": "imdb.tgz 装载时的 COPY 行数",
+  "fk_note": "库内没有声明外键。连线是基准查询使用的引用列。",
+  "tables": [
+    {
+      "name": "aka_name",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "person_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "imdb_index",
+          "type": "character varying(12)",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "name_pcode_cf",
+          "type": "character varying(5)",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "name_pcode_nf",
+          "type": "character varying(5)",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "surname_pcode",
+          "type": "character varying(5)",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "md5sum",
+          "type": "character varying(32)",
+          "primary": false,
+          "nullable": true
+        }
+      ],
+      "x": 170,
+      "y": 340,
+      "rows": 901343,
+      "used_by": {
+        "JOB": 24,
+        "CEB": 15
+      }
+    },
+    {
+      "name": "aka_title",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "movie_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "imdb_index",
+          "type": "character varying(12)",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "kind_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "production_year",
+          "type": "integer",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "phonetic_code",
+          "type": "character varying(5)",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "episode_of_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "season_nr",
+          "type": "integer",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "episode_nr",
+          "type": "integer",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "md5sum",
+          "type": "character varying(32)",
+          "primary": false,
+          "nullable": true
+        }
+      ],
+      "x": 40,
+      "y": 180,
+      "rows": 361472,
+      "used_by": {
+        "JOB": 4,
+        "CEB": 0
+      }
+    },
+    {
+      "name": "cast_info",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "person_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "movie_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "person_role_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "nr_order",
+          "type": "integer",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "role_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        }
+      ],
+      "x": 480,
+      "y": 340,
+      "rows": 36244344,
+      "used_by": {
+        "JOB": 57,
+        "CEB": 75
+      }
+    },
+    {
+      "name": "char_name",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "imdb_index",
+          "type": "character varying(12)",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "imdb_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "name_pcode_nf",
+          "type": "character varying(5)",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "surname_pcode",
+          "type": "character varying(5)",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "md5sum",
+          "type": "character varying(32)",
+          "primary": false,
+          "nullable": true
+        }
+      ],
+      "x": 40,
+      "y": 340,
+      "rows": 3140339,
+      "used_by": {
+        "JOB": 22,
+        "CEB": 0
+      }
+    },
+    {
+      "name": "comp_cast_type",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "kind",
+          "type": "character varying(32)",
+          "primary": false,
+          "nullable": false
+        }
+      ],
+      "x": 560,
+      "y": 36,
+      "rows": 4,
+      "used_by": {
+        "JOB": 21,
+        "CEB": 0
+      }
+    },
+    {
+      "name": "company_name",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "country_code",
+          "type": "character varying(255)",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "imdb_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "name_pcode_nf",
+          "type": "character varying(5)",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "name_pcode_sf",
+          "type": "character varying(5)",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "md5sum",
+          "type": "character varying(32)",
+          "primary": false,
+          "nullable": true
+        }
+      ],
+      "x": 790,
+      "y": 340,
+      "rows": 234997,
+      "used_by": {
+        "JOB": 71,
+        "CEB": 25
+      }
+    },
+    {
+      "name": "company_type",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "kind",
+          "type": "character varying(32)",
+          "primary": false,
+          "nullable": false
+        }
+      ],
+      "x": 430,
+      "y": 36,
+      "rows": 4,
+      "used_by": {
+        "JOB": 41,
+        "CEB": 25
+      }
+    },
+    {
+      "name": "complete_cast",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "movie_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "subject_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "status_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        }
+      ],
+      "x": 450,
+      "y": 470,
+      "rows": 135086,
+      "used_by": {
+        "JOB": 21,
+        "CEB": 0
+      }
+    },
+    {
+      "name": "info_type",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "info",
+          "type": "character varying(32)",
+          "primary": false,
+          "nullable": false
+        }
+      ],
+      "x": 170,
+      "y": 36,
+      "rows": 113,
+      "used_by": {
+        "JOB": 64,
+        "CEB": 70
+      }
+    },
+    {
+      "name": "keyword",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "keyword",
+          "type": "text",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "phonetic_code",
+          "type": "character varying(5)",
+          "primary": false,
+          "nullable": true
+        }
+      ],
+      "x": 300,
+      "y": 36,
+      "rows": 134170,
+      "used_by": {
+        "JOB": 75,
+        "CEB": 35
+      }
+    },
+    {
+      "name": "kind_type",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "kind",
+          "type": "character varying(15)",
+          "primary": false,
+          "nullable": false
+        }
+      ],
+      "x": 40,
+      "y": 36,
+      "rows": 7,
+      "used_by": {
+        "JOB": 26,
+        "CEB": 75
+      }
+    },
+    {
+      "name": "link_type",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "link",
+          "type": "character varying(32)",
+          "primary": false,
+          "nullable": false
+        }
+      ],
+      "x": 820,
+      "y": 36,
+      "rows": 18,
+      "used_by": {
+        "JOB": 18,
+        "CEB": 0
+      }
+    },
+    {
+      "name": "movie_companies",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "movie_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "company_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "company_type_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "primary": false,
+          "nullable": true
+        }
+      ],
+      "x": 730,
+      "y": 180,
+      "rows": 2609129,
+      "used_by": {
+        "JOB": 78,
+        "CEB": 25
+      }
+    },
+    {
+      "name": "movie_info",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "movie_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "info_type_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "info",
+          "type": "text",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "primary": false,
+          "nullable": true
+        }
+      ],
+      "x": 170,
+      "y": 180,
+      "rows": 14835720,
+      "used_by": {
+        "JOB": 57,
+        "CEB": 65
+      }
+    },
+    {
+      "name": "movie_info_idx",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "movie_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "info_type_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "info",
+          "type": "text",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "primary": false,
+          "nullable": true
+        }
+      ],
+      "x": 300,
+      "y": 180,
+      "rows": 1380035,
+      "used_by": {
+        "JOB": 42,
+        "CEB": 15
+      }
+    },
+    {
+      "name": "movie_keyword",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "movie_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "keyword_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        }
+      ],
+      "x": 600,
+      "y": 180,
+      "rows": 4523930,
+      "used_by": {
+        "JOB": 75,
+        "CEB": 35
+      }
+    },
+    {
+      "name": "movie_link",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "movie_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "linked_movie_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "link_type_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        }
+      ],
+      "x": 860,
+      "y": 180,
+      "rows": 29997,
+      "used_by": {
+        "JOB": 18,
+        "CEB": 0
+      }
+    },
+    {
+      "name": "name",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "name",
+          "type": "text",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "imdb_index",
+          "type": "character varying(12)",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "imdb_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "gender",
+          "type": "character varying(1)",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "name_pcode_cf",
+          "type": "character varying(5)",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "name_pcode_nf",
+          "type": "character varying(5)",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "surname_pcode",
+          "type": "character varying(5)",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "md5sum",
+          "type": "character varying(32)",
+          "primary": false,
+          "nullable": true
+        }
+      ],
+      "x": 320,
+      "y": 328,
+      "rows": 4167491,
+      "used_by": {
+        "JOB": 54,
+        "CEB": 75
+      }
+    },
+    {
+      "name": "person_info",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "person_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "info_type_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "info",
+          "type": "text",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "note",
+          "type": "text",
+          "primary": false,
+          "nullable": true
+        }
+      ],
+      "x": 640,
+      "y": 340,
+      "rows": 2963664,
+      "used_by": {
+        "JOB": 6,
+        "CEB": 30
+      }
+    },
+    {
+      "name": "role_type",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "role",
+          "type": "character varying(32)",
+          "primary": false,
+          "nullable": false
+        }
+      ],
+      "x": 690,
+      "y": 36,
+      "rows": 12,
+      "used_by": {
+        "JOB": 20,
+        "CEB": 75
+      }
+    },
+    {
+      "name": "title",
+      "columns": [
+        {
+          "name": "id",
+          "type": "integer",
+          "primary": true,
+          "nullable": false
+        },
+        {
+          "name": "title",
+          "type": "text",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "imdb_index",
+          "type": "character varying(12)",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "kind_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": false
+        },
+        {
+          "name": "production_year",
+          "type": "integer",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "imdb_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "phonetic_code",
+          "type": "character varying(5)",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "episode_of_id",
+          "type": "integer",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "season_nr",
+          "type": "integer",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "episode_nr",
+          "type": "integer",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "series_years",
+          "type": "character varying(49)",
+          "primary": false,
+          "nullable": true
+        },
+        {
+          "name": "md5sum",
+          "type": "character varying(32)",
+          "primary": false,
+          "nullable": true
+        }
+      ],
+      "x": 450,
+      "y": 168,
+      "rows": 2528312,
+      "used_by": {
+        "JOB": 113,
+        "CEB": 75
+      }
+    }
+  ],
+  "foreign_keys": [
+    {
+      "from": "aka_name",
+      "column": "person_id",
+      "to": "name",
+      "to_column": "id"
+    },
+    {
+      "from": "aka_title",
+      "column": "movie_id",
+      "to": "title",
+      "to_column": "id"
+    },
+    {
+      "from": "aka_title",
+      "column": "kind_id",
+      "to": "kind_type",
+      "to_column": "id"
+    },
+    {
+      "from": "cast_info",
+      "column": "person_id",
+      "to": "name",
+      "to_column": "id"
+    },
+    {
+      "from": "cast_info",
+      "column": "movie_id",
+      "to": "title",
+      "to_column": "id"
+    },
+    {
+      "from": "cast_info",
+      "column": "person_role_id",
+      "to": "char_name",
+      "to_column": "id"
+    },
+    {
+      "from": "cast_info",
+      "column": "role_id",
+      "to": "role_type",
+      "to_column": "id"
+    },
+    {
+      "from": "complete_cast",
+      "column": "movie_id",
+      "to": "title",
+      "to_column": "id"
+    },
+    {
+      "from": "complete_cast",
+      "column": "subject_id",
+      "to": "comp_cast_type",
+      "to_column": "id"
+    },
+    {
+      "from": "complete_cast",
+      "column": "status_id",
+      "to": "comp_cast_type",
+      "to_column": "id"
+    },
+    {
+      "from": "movie_companies",
+      "column": "movie_id",
+      "to": "title",
+      "to_column": "id"
+    },
+    {
+      "from": "movie_companies",
+      "column": "company_id",
+      "to": "company_name",
+      "to_column": "id"
+    },
+    {
+      "from": "movie_companies",
+      "column": "company_type_id",
+      "to": "company_type",
+      "to_column": "id"
+    },
+    {
+      "from": "movie_info",
+      "column": "movie_id",
+      "to": "title",
+      "to_column": "id"
+    },
+    {
+      "from": "movie_info",
+      "column": "info_type_id",
+      "to": "info_type",
+      "to_column": "id"
+    },
+    {
+      "from": "movie_info_idx",
+      "column": "movie_id",
+      "to": "title",
+      "to_column": "id"
+    },
+    {
+      "from": "movie_info_idx",
+      "column": "info_type_id",
+      "to": "info_type",
+      "to_column": "id"
+    },
+    {
+      "from": "movie_keyword",
+      "column": "movie_id",
+      "to": "title",
+      "to_column": "id"
+    },
+    {
+      "from": "movie_keyword",
+      "column": "keyword_id",
+      "to": "keyword",
+      "to_column": "id"
+    },
+    {
+      "from": "movie_link",
+      "column": "movie_id",
+      "to": "title",
+      "to_column": "id"
+    },
+    {
+      "from": "movie_link",
+      "column": "linked_movie_id",
+      "to": "title",
+      "to_column": "id"
+    },
+    {
+      "from": "movie_link",
+      "column": "link_type_id",
+      "to": "link_type",
+      "to_column": "id"
+    },
+    {
+      "from": "person_info",
+      "column": "person_id",
+      "to": "name",
+      "to_column": "id"
+    },
+    {
+      "from": "person_info",
+      "column": "info_type_id",
+      "to": "info_type",
+      "to_column": "id"
+    }
+  ]
+}

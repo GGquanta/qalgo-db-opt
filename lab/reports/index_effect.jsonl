@@ -1,0 +1,9 @@
+{"stage": "cost", "empty_cost": 75894.08, "profits": [22269.28, 25049.300000000003, 32181.120000000003, 0.0, 2727.1900000000023, 3578.5899999999965, 2671.1900000000023, 221.94000000000233], "interactions": [[0.0, -21389.28, -14413.909999999996, 0.0, 0.0, 7.275957614183426e-12, 0.0, 0.0], [0.0, 0.0, -18090.370000000003, 0.0, 0.0, 7.275957614183426e-12, 0.0, -7.275957614183426e-12], [0.0, 0.0, 0.0, 0.0, 0.0, 7.275957614183426e-12, 0.0, -7.275957614183426e-12], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -2671.1900000000023, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]]}
+{"stage": "method", "method": "greedy", "indexes": ["li_ship", "li_part"], "chosen": [0, 2]}
+{"stage": "method", "method": "additive_dp", "indexes": ["li_ship_part", "li_part"], "chosen": [1, 2]}
+{"stage": "method", "method": "qaia", "indexes": ["li_ship", "li_part"], "chosen": [0, 2]}
+{"stage": "qaia_samples", "winner": "bsb", "solver_s": 0.018449987001076806, "simcim_profit": 40036.490000000005, "bsb_profit": 40036.490000000005, "oracle_indexes": ["li_ship", "li_part"], "oracle_savings": 40036.490000000005, "matches_oracle": true, "additive_profit": 57230.420000000006, "additive_weight": 2}
+{"stage": "exec", "method": "empty", "indexes": [], "ms": 169.88205300003756, "counts": [0, 113796, 28050, 7836, 90, 8], "same_rows": true}
+{"stage": "exec", "method": "greedy", "indexes": ["li_ship", "li_part"], "ms": 83.39555100246798, "counts": [0, 113796, 28050, 7836, 90, 8], "same_rows": true}
+{"stage": "exec", "method": "additive_dp", "indexes": ["li_ship_part", "li_part"], "ms": 83.71873698342824, "counts": [0, 113796, 28050, 7836, 90, 8], "same_rows": true}
+{"stage": "exec", "method": "qaia", "indexes": ["li_ship", "li_part"], "ms": 83.39555100246798, "counts": [0, 113796, 28050, 7836, 90, 8], "same_rows": true}

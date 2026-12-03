@@ -1,0 +1,673 @@
+{
+  "benchmark": "JOB",
+  "rule": "本机默认执行不低于 10 毫秒，提示生效，结果签名一致，顺序不同于贪心，速度至少是默认的 80%",
+  "queries_total": 113,
+  "defaults_measured": 113,
+  "below_10ms_or_timeout": 11,
+  "participating": 76,
+  "participation_rate": 0.672566371681416,
+  "participating_queries": [
+    {
+      "query": "q86",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_dsb_batch"
+      ],
+      "n": 12,
+      "default_ms": 331.01
+    },
+    {
+      "query": "q87",
+      "methods": [
+        "dense_bsb_batch"
+      ],
+      "n": 12,
+      "default_ms": 15.652999999999999
+    },
+    {
+      "query": "q91",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_dsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 12,
+      "default_ms": 15080.74
+    },
+    {
+      "query": "q92",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_dsb_batch"
+      ],
+      "n": 12,
+      "default_ms": 66.09
+    },
+    {
+      "query": "q93",
+      "methods": [
+        "dense_bsb",
+        "qdbo_simcim_semantic_SLACK_i1"
+      ],
+      "n": 12,
+      "default_ms": 3960.091
+    },
+    {
+      "query": "q96",
+      "methods": [
+        "dense_simcim_batch"
+      ],
+      "n": 12,
+      "default_ms": 18.5345
+    },
+    {
+      "query": "q97",
+      "methods": [
+        "dense_dsb_batch"
+      ],
+      "n": 14,
+      "default_ms": 548.8140000000001
+    },
+    {
+      "query": "q99",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_dsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 14,
+      "default_ms": 1165.424
+    },
+    {
+      "query": "q102",
+      "methods": [
+        "dense_simcim_batch"
+      ],
+      "n": 17,
+      "default_ms": 182.63549999999998
+    },
+    {
+      "query": "q103",
+      "methods": [
+        "dense_bsb",
+        "qdbo_simcim_semantic_SLACK_i1"
+      ],
+      "n": 12,
+      "default_ms": 6016.324500000001
+    },
+    {
+      "query": "q104",
+      "methods": [
+        "dense_bsb"
+      ],
+      "n": 12,
+      "default_ms": 433.791
+    },
+    {
+      "query": "q105",
+      "methods": [
+        "dense_bsb"
+      ],
+      "n": 12,
+      "default_ms": 5164.552
+    },
+    {
+      "query": "q111",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_dsb_batch"
+      ],
+      "n": 14,
+      "default_ms": 16.781
+    },
+    {
+      "query": "q112",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_dsb_batch"
+      ],
+      "n": 14,
+      "default_ms": 26.964
+    },
+    {
+      "query": "q113",
+      "methods": [
+        "dense_dsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 14,
+      "default_ms": 63.272
+    },
+    {
+      "query": "q6",
+      "methods": [
+        "qdbo_simcim_semantic_SLACK_i1"
+      ],
+      "n": 5,
+      "default_ms": 356.8395
+    },
+    {
+      "query": "q8",
+      "methods": [
+        "dense_dsb_batch"
+      ],
+      "n": 5,
+      "default_ms": 483.8805
+    },
+    {
+      "query": "q9",
+      "methods": [
+        "dense_bsb"
+      ],
+      "n": 4,
+      "default_ms": 126.8945
+    },
+    {
+      "query": "q10",
+      "methods": [
+        "dense_bsb",
+        "qdbo_simcim_semantic_SLACK_i1"
+      ],
+      "n": 4,
+      "default_ms": 78.822
+    },
+    {
+      "query": "q11",
+      "methods": [
+        "dense_dsb_batch"
+      ],
+      "n": 4,
+      "default_ms": 234.66750000000002
+    },
+    {
+      "query": "q12",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_dsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 5,
+      "default_ms": 77.786
+    },
+    {
+      "query": "q14",
+      "methods": [
+        "dense_bsb"
+      ],
+      "n": 5,
+      "default_ms": 84.88
+    },
+    {
+      "query": "q15",
+      "methods": [
+        "dense_simcim_batch"
+      ],
+      "n": 5,
+      "default_ms": 79.1665
+    },
+    {
+      "query": "q16",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_dsb_batch"
+      ],
+      "n": 5,
+      "default_ms": 80.098
+    },
+    {
+      "query": "q17",
+      "methods": [
+        "dense_simcim_batch"
+      ],
+      "n": 5,
+      "default_ms": 109.428
+    },
+    {
+      "query": "q19",
+      "methods": [
+        "dense_bsb"
+      ],
+      "n": 5,
+      "default_ms": 196.5525
+    },
+    {
+      "query": "q21",
+      "methods": [
+        "dense_bsb"
+      ],
+      "n": 5,
+      "default_ms": 7362.659
+    },
+    {
+      "query": "q23",
+      "methods": [
+        "dense_dsb_batch"
+      ],
+      "n": 5,
+      "default_ms": 6804.3825
+    },
+    {
+      "query": "q24",
+      "methods": [
+        "qdbo_simcim_semantic_SLACK_i1"
+      ],
+      "n": 8,
+      "default_ms": 859.8
+    },
+    {
+      "query": "q25",
+      "methods": [
+        "dense_bsb",
+        "qdbo_simcim_semantic_SLACK_i1"
+      ],
+      "n": 8,
+      "default_ms": 238.041
+    },
+    {
+      "query": "q27",
+      "methods": [
+        "dense_bsb",
+        "qdbo_simcim_semantic_SLACK_i1"
+      ],
+      "n": 7,
+      "default_ms": 2761.748
+    },
+    {
+      "query": "q28",
+      "methods": [
+        "dense_bsb"
+      ],
+      "n": 7,
+      "default_ms": 221.3895
+    },
+    {
+      "query": "q30",
+      "methods": [
+        "dense_dsb_batch"
+      ],
+      "n": 7,
+      "default_ms": 2473.553
+    },
+    {
+      "query": "q31",
+      "methods": [
+        "dense_dsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 8,
+      "default_ms": 375.0045
+    },
+    {
+      "query": "q32",
+      "methods": [
+        "dense_dsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 8,
+      "default_ms": 401.03049999999996
+    },
+    {
+      "query": "q37",
+      "methods": [
+        "dense_bsb",
+        "qdbo_simcim_semantic_SLACK_i1"
+      ],
+      "n": 7,
+      "default_ms": 4778.3045
+    },
+    {
+      "query": "q38",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_dsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 8,
+      "default_ms": 34.73350000000001
+    },
+    {
+      "query": "q39",
+      "methods": [
+        "dense_bsb_batch"
+      ],
+      "n": 8,
+      "default_ms": 19.811999999999998
+    },
+    {
+      "query": "q41",
+      "methods": [
+        "dense_dsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 8,
+      "default_ms": 84.4065
+    },
+    {
+      "query": "q42",
+      "methods": [
+        "dense_bsb_batch"
+      ],
+      "n": 8,
+      "default_ms": 262.2595
+    },
+    {
+      "query": "q44",
+      "methods": [
+        "dense_bsb_batch"
+      ],
+      "n": 8,
+      "default_ms": 1419.2910000000002
+    },
+    {
+      "query": "q45",
+      "methods": [
+        "dense_bsb"
+      ],
+      "n": 9,
+      "default_ms": 2412.9285
+    },
+    {
+      "query": "q46",
+      "methods": [
+        "qdbo_simcim_semantic_SLACK_i1"
+      ],
+      "n": 9,
+      "default_ms": 823.0844999999999
+    },
+    {
+      "query": "q47",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_dsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 9,
+      "default_ms": 762.2
+    },
+    {
+      "query": "q48",
+      "methods": [
+        "dense_bsb_batch"
+      ],
+      "n": 9,
+      "default_ms": 3511.0075
+    },
+    {
+      "query": "q49",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 8,
+      "default_ms": 329.97
+    },
+    {
+      "query": "q50",
+      "methods": [
+        "dense_bsb_batch"
+      ],
+      "n": 8,
+      "default_ms": 118.2825
+    },
+    {
+      "query": "q51",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_dsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 8,
+      "default_ms": 568.11
+    },
+    {
+      "query": "q53",
+      "methods": [
+        "dense_bsb",
+        "qdbo_simcim_semantic_SLACK_i1"
+      ],
+      "n": 9,
+      "default_ms": 23.666
+    },
+    {
+      "query": "q55",
+      "methods": [
+        "dense_bsb_batch"
+      ],
+      "n": 9,
+      "default_ms": 365.20550000000003
+    },
+    {
+      "query": "q56",
+      "methods": [
+        "dense_bsb_batch"
+      ],
+      "n": 8,
+      "default_ms": 212.8295
+    },
+    {
+      "query": "q57",
+      "methods": [
+        "dense_bsb"
+      ],
+      "n": 8,
+      "default_ms": 29245.773
+    },
+    {
+      "query": "q58",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 8,
+      "default_ms": 1163.417
+    },
+    {
+      "query": "q59",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_dsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 8,
+      "default_ms": 970.427
+    },
+    {
+      "query": "q60",
+      "methods": [
+        "dense_simcim_batch"
+      ],
+      "n": 7,
+      "default_ms": 9487.1975
+    },
+    {
+      "query": "q61",
+      "methods": [
+        "dense_dsb_batch"
+      ],
+      "n": 7,
+      "default_ms": 8283.6915
+    },
+    {
+      "query": "q62",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_dsb_batch"
+      ],
+      "n": 7,
+      "default_ms": 8143.585
+    },
+    {
+      "query": "q63",
+      "methods": [
+        "dense_bsb_batch"
+      ],
+      "n": 7,
+      "default_ms": 8047.9310000000005
+    },
+    {
+      "query": "q64",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_dsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 7,
+      "default_ms": 10045.014
+    },
+    {
+      "query": "q66",
+      "methods": [
+        "dense_bsb"
+      ],
+      "n": 7,
+      "default_ms": 8016.9490000000005
+    },
+    {
+      "query": "q68",
+      "methods": [
+        "dense_bsb",
+        "qdbo_simcim_semantic_SLACK_i1"
+      ],
+      "n": 7,
+      "default_ms": 12668.7805
+    },
+    {
+      "query": "q69",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_dsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 10,
+      "default_ms": 389.2865
+    },
+    {
+      "query": "q70",
+      "methods": [
+        "dense_dsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 10,
+      "default_ms": 182.8205
+    },
+    {
+      "query": "q72",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_dsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 10,
+      "default_ms": 8599.6315
+    },
+    {
+      "query": "q74",
+      "methods": [
+        "dense_bsb"
+      ],
+      "n": 10,
+      "default_ms": 1934.7655
+    },
+    {
+      "query": "q75",
+      "methods": [
+        "dense_simcim_batch"
+      ],
+      "n": 10,
+      "default_ms": 1185.8475
+    },
+    {
+      "query": "q80",
+      "methods": [
+        "dense_dsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 11,
+      "default_ms": 243.993
+    },
+    {
+      "query": "q81",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_dsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 11,
+      "default_ms": 1040.1570000000002
+    },
+    {
+      "query": "q82",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_dsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 11,
+      "default_ms": 658.204
+    },
+    {
+      "query": "q88",
+      "methods": [
+        "dense_bsb"
+      ],
+      "n": 9,
+      "default_ms": 2776.2205
+    },
+    {
+      "query": "q89",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_dsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 9,
+      "default_ms": 275.1245
+    },
+    {
+      "query": "q90",
+      "methods": [
+        "dense_bsb_batch",
+        "dense_dsb_batch",
+        "dense_simcim_batch"
+      ],
+      "n": 9,
+      "default_ms": 8688.199
+    },
+    {
+      "query": "q106",
+      "methods": [
+        "dense_bsb"
+      ],
+      "n": 11,
+      "default_ms": 1824.547
+    },
+    {
+      "query": "q107",
+      "methods": [
+        "dense_bsb"
+      ],
+      "n": 11,
+      "default_ms": 392.7105
+    },
+    {
+      "query": "q108",
+      "methods": [
+        "dense_bsb"
+      ],
+      "n": 11,
+      "default_ms": 1839.5375
+    },
+    {
+      "query": "q110",
+      "methods": [
+        "dense_simcim_batch"
+      ],
+      "n": 6,
+      "default_ms": 112.8355
+    }
+  ],
+  "complete": true,
+  "reads": 64,
+  "steps": 80,
+  "seed": 0
+}

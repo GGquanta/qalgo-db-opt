@@ -1,0 +1,6 @@
+method,order,forced_order,scan_order,projected,legal_raw,connected,cost_model,cost_gap_vs_dp,exec_ms,solver_ms,e2e_ms,speedup_vs_sqlite,count,timed_out,backend
+from_order,"t0,t1,t2,t3,t4,t5","t0,t1,t2,t3,t4,t5","t0,t1,t2,t3,t4,t5",0,1,1,131895.0000,41400.0000,14.14,0.00,14.14,12.581,260,0,
+sqlite_default,"t5,t4,t3,t2,t1,t0",,"t5,t4,t3,t2,t1,t0",0,1,1,7344894.0000,7254399.0000,177.85,0.00,177.85,1.000,260,0,
+qaia_simcim,"t1,t0,t2,t3,t4,t5","t1,t0,t2,t3,t4,t5","t1,t0,t2,t3,t4,t5",1,0,1,90495.0000,0.0000,9.30,203.19,212.48,19.132,260,0,numpy_cim
+neal,"t2,t3,t1,t4,t0,t5","t2,t3,t1,t4,t0,t5","t2,t3,t1,t4,t0,t5",0,1,1,127699347.0000,127608852.0000,12.77,108.96,121.73,13.923,260,0,numpy_sa
+dp_exact,"t1,t0,t2,t3,t4,t5","t1,t0,t2,t3,t4,t5","t1,t0,t2,t3,t4,t5",0,1,1,90495.0000,0.0000,10.83,529.23,540.06,16.423,260,0,

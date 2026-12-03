@@ -1,0 +1,59 @@
+{
+  "benchmark": "CEB",
+  "methods": [
+    "goo",
+    "qdbo_simcim_semantic_SLACK_i1",
+    "dense_bsb"
+  ],
+  "timeout_ms": 300000,
+  "queries_total": 80,
+  "queries_with_default": 80,
+  "complete": true,
+  "cost_gate": false,
+  "per_method": {
+    "goo": {
+      "measured": 80,
+      "hint_ok": 75,
+      "timed_out": 4,
+      "admitted": 8,
+      "admitted_queries": [
+        "q38",
+        "q39",
+        "q40",
+        "q41",
+        "q45",
+        "q46",
+        "q49",
+        "q53"
+      ],
+      "reached_eight": true
+    },
+    "qdbo_simcim_semantic_SLACK_i1": {
+      "measured": 80,
+      "hint_ok": 74,
+      "timed_out": 6,
+      "admitted": 5,
+      "admitted_queries": [
+        "q43",
+        "q45",
+        "q48",
+        "q53",
+        "q80"
+      ],
+      "reached_eight": false
+    },
+    "dense_bsb": {
+      "measured": 80,
+      "hint_ok": 77,
+      "timed_out": 0,
+      "admitted": 2,
+      "admitted_queries": [
+        "q39",
+        "q45"
+      ],
+      "reached_eight": false
+    }
+  },
+  "pass_rule": "提示生效、未超时、结果签名与默认一致，且执行时间不超过默认的一半",
+  "exec_ms": "3 次 EXPLAIN ANALYZE 中丢掉第一次后的平均值，与既有 JOB 执行程序相同"
+}

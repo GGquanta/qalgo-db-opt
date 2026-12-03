@@ -1,0 +1,2540 @@
+{
+  "host": {
+    "engine": "PostgreSQL 16.15",
+    "shared_buffers": "128MB",
+    "work_mem": "32MB",
+    "parallel": "关闭",
+    "sampler": "NumPy 上的 SimCIM、bSB、dSB",
+    "reads": 64,
+    "steps": 80,
+    "seed": 0
+  },
+  "rule": "默认执行不低于 10 毫秒，提示生效，结果签名一致，顺序不同于贪心，速度至少是默认的 80%",
+  "job": {
+    "name": "JOB",
+    "catalog_size": 113,
+    "measured": 113,
+    "default_ms": 227669.2004999999,
+    "routed_ms": 160203.764,
+    "strict_ms": 157815.77349999998,
+    "speedup": 1.4211226678793882,
+    "strict_speedup": 1.442626395643525,
+    "saved_ms": 67465.4364999999,
+    "strict_saved_ms": 69853.42699999991,
+    "median_speedup": 1.0006045871441618,
+    "counts": {
+      "faster": 57,
+      "slower": 19,
+      "short": 11,
+      "out": 26,
+      "participating": 76
+    },
+    "bins_all": [
+      {
+        "label": "<0.5",
+        "count": 0
+      },
+      {
+        "label": "0.5–0.8",
+        "count": 0
+      },
+      {
+        "label": "0.8–1",
+        "count": 19
+      },
+      {
+        "label": "1–1.25",
+        "count": 62
+      },
+      {
+        "label": "1.25–2",
+        "count": 14
+      },
+      {
+        "label": "2–4",
+        "count": 5
+      },
+      {
+        "label": "4–8",
+        "count": 8
+      },
+      {
+        "label": "≥8",
+        "count": 5
+      }
+    ],
+    "bins_participating": [
+      {
+        "label": "<0.5",
+        "count": 0
+      },
+      {
+        "label": "0.5–0.8",
+        "count": 0
+      },
+      {
+        "label": "0.8–1",
+        "count": 19
+      },
+      {
+        "label": "1–1.25",
+        "count": 25
+      },
+      {
+        "label": "1.25–2",
+        "count": 14
+      },
+      {
+        "label": "2–4",
+        "count": 5
+      },
+      {
+        "label": "4–8",
+        "count": 8
+      },
+      {
+        "label": "≥8",
+        "count": 5
+      }
+    ],
+    "waterfall": [
+      {
+        "query": "q91",
+        "saved_ms": 14334.1095,
+        "speedup": 20.198398002760403,
+        "method": "dense_dsb_batch",
+        "default_ms": 15080.74,
+        "routed_ms": 746.6305
+      },
+      {
+        "query": "q57",
+        "saved_ms": 10647.468500000003,
+        "speedup": 1.5724967294733778,
+        "method": "dense_bsb",
+        "default_ms": 29245.773,
+        "routed_ms": 18598.3045
+      },
+      {
+        "query": "q62",
+        "saved_ms": 7582.2385,
+        "speedup": 14.507233945522062,
+        "method": "dense_bsb_batch",
+        "default_ms": 8143.585,
+        "routed_ms": 561.3465
+      },
+      {
+        "query": "q63",
+        "saved_ms": 6035.92,
+        "speedup": 3.9999438372851843,
+        "method": "dense_bsb_batch",
+        "default_ms": 8047.9310000000005,
+        "routed_ms": 2012.011
+      },
+      {
+        "query": "q103",
+        "saved_ms": 5151.848500000001,
+        "speedup": 6.959504370277487,
+        "method": "dense_bsb",
+        "default_ms": 6016.324500000001,
+        "routed_ms": 864.476
+      },
+      {
+        "query": "q66",
+        "saved_ms": 4670.422500000001,
+        "speedup": 2.395603023015058,
+        "method": "dense_bsb",
+        "default_ms": 8016.9490000000005,
+        "routed_ms": 3346.5265
+      },
+      {
+        "query": "q105",
+        "saved_ms": 3105.3904999999995,
+        "speedup": 2.508084965652281,
+        "method": "dense_bsb",
+        "default_ms": 5164.552,
+        "routed_ms": 2059.1615
+      },
+      {
+        "query": "q93",
+        "saved_ms": 2182.2495,
+        "speedup": 2.227471346573921,
+        "method": "dense_bsb",
+        "default_ms": 3960.091,
+        "routed_ms": 1777.8415
+      },
+      {
+        "query": "q68",
+        "saved_ms": 1892.0250000000015,
+        "speedup": 1.1755653638054608,
+        "method": "dense_bsb",
+        "default_ms": 12668.7805,
+        "routed_ms": 10776.7555
+      },
+      {
+        "query": "q108",
+        "saved_ms": 1533.4865,
+        "speedup": 6.0105586977333845,
+        "method": "dense_bsb",
+        "default_ms": 1839.5375,
+        "routed_ms": 306.051
+      }
+    ],
+    "queries": [
+      {
+        "query": "q1",
+        "n": 5,
+        "default_ms": 3.6470000000000002,
+        "routed_ms": 3.6470000000000002,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "short"
+      },
+      {
+        "query": "q2",
+        "n": 5,
+        "default_ms": 0.11449999999999999,
+        "routed_ms": 0.11449999999999999,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "short"
+      },
+      {
+        "query": "q3",
+        "n": 5,
+        "default_ms": 2.1675,
+        "routed_ms": 2.1675,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "short"
+      },
+      {
+        "query": "q4",
+        "n": 5,
+        "default_ms": 0.1,
+        "routed_ms": 0.1,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "short"
+      },
+      {
+        "query": "q5",
+        "n": 5,
+        "default_ms": 479.9285,
+        "routed_ms": 479.9285,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q6",
+        "n": 5,
+        "default_ms": 356.8395,
+        "routed_ms": 359.36249999999995,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 0.9929792340603152,
+        "bucket": "slower"
+      },
+      {
+        "query": "q7",
+        "n": 5,
+        "default_ms": 336.6375,
+        "routed_ms": 336.6375,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q8",
+        "n": 5,
+        "default_ms": 483.8805,
+        "routed_ms": 494.9735,
+        "method": "dense_dsb_batch",
+        "speedup": 0.9775886991929871,
+        "bucket": "slower"
+      },
+      {
+        "query": "q9",
+        "n": 4,
+        "default_ms": 126.8945,
+        "routed_ms": 125.7465,
+        "method": "dense_bsb",
+        "speedup": 1.0091294787528877,
+        "bucket": "faster"
+      },
+      {
+        "query": "q10",
+        "n": 4,
+        "default_ms": 78.822,
+        "routed_ms": 76.1585,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 1.0349731152793187,
+        "bucket": "faster"
+      },
+      {
+        "query": "q11",
+        "n": 4,
+        "default_ms": 234.66750000000002,
+        "routed_ms": 243.3275,
+        "method": "dense_dsb_batch",
+        "speedup": 0.9644101057217126,
+        "bucket": "slower"
+      },
+      {
+        "query": "q12",
+        "n": 5,
+        "default_ms": 77.786,
+        "routed_ms": 77.739,
+        "method": "dense_bsb_batch",
+        "speedup": 1.0006045871441618,
+        "bucket": "faster"
+      },
+      {
+        "query": "q13",
+        "n": 5,
+        "default_ms": 35.4835,
+        "routed_ms": 35.4835,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q14",
+        "n": 5,
+        "default_ms": 84.88,
+        "routed_ms": 87.237,
+        "method": "dense_bsb",
+        "speedup": 0.9729816476953587,
+        "bucket": "slower"
+      },
+      {
+        "query": "q15",
+        "n": 5,
+        "default_ms": 79.1665,
+        "routed_ms": 78.963,
+        "method": "dense_simcim_batch",
+        "speedup": 1.0025771563897015,
+        "bucket": "faster"
+      },
+      {
+        "query": "q16",
+        "n": 5,
+        "default_ms": 80.098,
+        "routed_ms": 77.8745,
+        "method": "dense_bsb_batch",
+        "speedup": 1.0285523502558604,
+        "bucket": "faster"
+      },
+      {
+        "query": "q17",
+        "n": 5,
+        "default_ms": 109.428,
+        "routed_ms": 104.96950000000001,
+        "method": "dense_simcim_batch",
+        "speedup": 1.0424742425180646,
+        "bucket": "faster"
+      },
+      {
+        "query": "q18",
+        "n": 5,
+        "default_ms": 8.2355,
+        "routed_ms": 8.2355,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "short"
+      },
+      {
+        "query": "q19",
+        "n": 5,
+        "default_ms": 196.5525,
+        "routed_ms": 191.97199999999998,
+        "method": "dense_bsb",
+        "speedup": 1.0238602504531913,
+        "bucket": "faster"
+      },
+      {
+        "query": "q20",
+        "n": 5,
+        "default_ms": 6.6475,
+        "routed_ms": 6.6475,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "short"
+      },
+      {
+        "query": "q21",
+        "n": 5,
+        "default_ms": 7362.659,
+        "routed_ms": 6588.933,
+        "method": "dense_bsb",
+        "speedup": 1.1174281177240686,
+        "bucket": "faster"
+      },
+      {
+        "query": "q22",
+        "n": 5,
+        "default_ms": 8.6685,
+        "routed_ms": 8.6685,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "short"
+      },
+      {
+        "query": "q23",
+        "n": 5,
+        "default_ms": 6804.3825,
+        "routed_ms": 6525.638,
+        "method": "dense_dsb_batch",
+        "speedup": 1.042715286995693,
+        "bucket": "faster"
+      },
+      {
+        "query": "q24",
+        "n": 8,
+        "default_ms": 859.8,
+        "routed_ms": 206.755,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 4.158545137965224,
+        "bucket": "faster"
+      },
+      {
+        "query": "q25",
+        "n": 8,
+        "default_ms": 238.041,
+        "routed_ms": 197.88549999999998,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 1.2029229023854704,
+        "bucket": "faster"
+      },
+      {
+        "query": "q26",
+        "n": 8,
+        "default_ms": 2258.252,
+        "routed_ms": 2258.252,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q27",
+        "n": 7,
+        "default_ms": 2761.748,
+        "routed_ms": 2051.607,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 1.3461389047707482,
+        "bucket": "faster"
+      },
+      {
+        "query": "q28",
+        "n": 7,
+        "default_ms": 221.3895,
+        "routed_ms": 241.3495,
+        "method": "dense_bsb",
+        "speedup": 0.9172983577757567,
+        "bucket": "slower"
+      },
+      {
+        "query": "q29",
+        "n": 7,
+        "default_ms": 5044.894,
+        "routed_ms": 5044.894,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q30",
+        "n": 7,
+        "default_ms": 2473.553,
+        "routed_ms": 2272.0834999999997,
+        "method": "dense_dsb_batch",
+        "speedup": 1.0886716971449333,
+        "bucket": "faster"
+      },
+      {
+        "query": "q31",
+        "n": 8,
+        "default_ms": 375.0045,
+        "routed_ms": 415.8745,
+        "method": "dense_simcim_batch",
+        "speedup": 0.9017251598739523,
+        "bucket": "slower"
+      },
+      {
+        "query": "q32",
+        "n": 8,
+        "default_ms": 401.03049999999996,
+        "routed_ms": 372.281,
+        "method": "dense_simcim_batch",
+        "speedup": 1.077225268009917,
+        "bucket": "faster"
+      },
+      {
+        "query": "q33",
+        "n": 8,
+        "default_ms": 1372.962,
+        "routed_ms": 1372.962,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q34",
+        "n": 8,
+        "default_ms": 2862.637,
+        "routed_ms": 2862.637,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q35",
+        "n": 7,
+        "default_ms": 801.883,
+        "routed_ms": 801.883,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q36",
+        "n": 7,
+        "default_ms": 474.04650000000004,
+        "routed_ms": 474.04650000000004,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q37",
+        "n": 7,
+        "default_ms": 4778.3045,
+        "routed_ms": 3620.6405,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 1.3197401122812387,
+        "bucket": "faster"
+      },
+      {
+        "query": "q38",
+        "n": 8,
+        "default_ms": 34.73350000000001,
+        "routed_ms": 18.2725,
+        "method": "dense_bsb_batch",
+        "speedup": 1.9008619510192915,
+        "bucket": "faster"
+      },
+      {
+        "query": "q39",
+        "n": 8,
+        "default_ms": 19.811999999999998,
+        "routed_ms": 1.8170000000000002,
+        "method": "dense_bsb_batch",
+        "speedup": 10.903687396807923,
+        "bucket": "faster"
+      },
+      {
+        "query": "q40",
+        "n": 8,
+        "default_ms": 104.19399999999999,
+        "routed_ms": 104.19399999999999,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q41",
+        "n": 8,
+        "default_ms": 84.4065,
+        "routed_ms": 92.641,
+        "method": "dense_simcim_batch",
+        "speedup": 0.9111138696689369,
+        "bucket": "slower"
+      },
+      {
+        "query": "q42",
+        "n": 8,
+        "default_ms": 262.2595,
+        "routed_ms": 313.0765,
+        "method": "dense_bsb_batch",
+        "speedup": 0.8376850386407156,
+        "bucket": "slower"
+      },
+      {
+        "query": "q43",
+        "n": 8,
+        "default_ms": 0.3055,
+        "routed_ms": 0.3055,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "short"
+      },
+      {
+        "query": "q44",
+        "n": 8,
+        "default_ms": 1419.2910000000002,
+        "routed_ms": 1152.317,
+        "method": "dense_bsb_batch",
+        "speedup": 1.2316845104255167,
+        "bucket": "faster"
+      },
+      {
+        "query": "q45",
+        "n": 9,
+        "default_ms": 2412.9285,
+        "routed_ms": 1309.4415,
+        "method": "dense_bsb",
+        "speedup": 1.8427157685165776,
+        "bucket": "faster"
+      },
+      {
+        "query": "q46",
+        "n": 9,
+        "default_ms": 823.0844999999999,
+        "routed_ms": 127.117,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 6.4750151435291885,
+        "bucket": "faster"
+      },
+      {
+        "query": "q47",
+        "n": 9,
+        "default_ms": 762.2,
+        "routed_ms": 81.18299999999999,
+        "method": "dense_simcim_batch",
+        "speedup": 9.388665114617593,
+        "bucket": "faster"
+      },
+      {
+        "query": "q48",
+        "n": 9,
+        "default_ms": 3511.0075,
+        "routed_ms": 4369.086499999999,
+        "method": "dense_bsb_batch",
+        "speedup": 0.8036021946464096,
+        "bucket": "slower"
+      },
+      {
+        "query": "q49",
+        "n": 8,
+        "default_ms": 329.97,
+        "routed_ms": 347.37149999999997,
+        "method": "dense_bsb_batch",
+        "speedup": 0.9499052167492154,
+        "bucket": "slower"
+      },
+      {
+        "query": "q50",
+        "n": 8,
+        "default_ms": 118.2825,
+        "routed_ms": 75.309,
+        "method": "dense_bsb_batch",
+        "speedup": 1.5706290084850416,
+        "bucket": "faster"
+      },
+      {
+        "query": "q51",
+        "n": 8,
+        "default_ms": 568.11,
+        "routed_ms": 659.3444999999999,
+        "method": "dense_bsb_batch",
+        "speedup": 0.8616284810140982,
+        "bucket": "slower"
+      },
+      {
+        "query": "q52",
+        "n": 9,
+        "default_ms": 484.8085,
+        "routed_ms": 484.8085,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q53",
+        "n": 9,
+        "default_ms": 23.666,
+        "routed_ms": 16.244,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 1.4569071657227284,
+        "bucket": "faster"
+      },
+      {
+        "query": "q54",
+        "n": 9,
+        "default_ms": 322.9645,
+        "routed_ms": 322.9645,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q55",
+        "n": 9,
+        "default_ms": 365.20550000000003,
+        "routed_ms": 344.9645,
+        "method": "dense_bsb_batch",
+        "speedup": 1.0586756028518878,
+        "bucket": "faster"
+      },
+      {
+        "query": "q56",
+        "n": 8,
+        "default_ms": 212.8295,
+        "routed_ms": 192.686,
+        "method": "dense_bsb_batch",
+        "speedup": 1.1045405478343002,
+        "bucket": "faster"
+      },
+      {
+        "query": "q57",
+        "n": 8,
+        "default_ms": 29245.773,
+        "routed_ms": 18598.3045,
+        "method": "dense_bsb",
+        "speedup": 1.5724967294733778,
+        "bucket": "faster"
+      },
+      {
+        "query": "q58",
+        "n": 8,
+        "default_ms": 1163.417,
+        "routed_ms": 1167.1255,
+        "method": "dense_bsb_batch",
+        "speedup": 0.9968225353657338,
+        "bucket": "slower"
+      },
+      {
+        "query": "q59",
+        "n": 8,
+        "default_ms": 970.427,
+        "routed_ms": 980.9069999999999,
+        "method": "dense_dsb_batch",
+        "speedup": 0.9893160105901988,
+        "bucket": "slower"
+      },
+      {
+        "query": "q60",
+        "n": 7,
+        "default_ms": 9487.1975,
+        "routed_ms": 9913.5835,
+        "method": "dense_simcim_batch",
+        "speedup": 0.9569897202157019,
+        "bucket": "slower"
+      },
+      {
+        "query": "q61",
+        "n": 7,
+        "default_ms": 8283.6915,
+        "routed_ms": 8877.8495,
+        "method": "dense_dsb_batch",
+        "speedup": 0.9330741076428476,
+        "bucket": "slower"
+      },
+      {
+        "query": "q62",
+        "n": 7,
+        "default_ms": 8143.585,
+        "routed_ms": 561.3465,
+        "method": "dense_bsb_batch",
+        "speedup": 14.507233945522062,
+        "bucket": "faster"
+      },
+      {
+        "query": "q63",
+        "n": 7,
+        "default_ms": 8047.9310000000005,
+        "routed_ms": 2012.011,
+        "method": "dense_bsb_batch",
+        "speedup": 3.9999438372851843,
+        "bucket": "faster"
+      },
+      {
+        "query": "q64",
+        "n": 7,
+        "default_ms": 10045.014,
+        "routed_ms": 9135.8655,
+        "method": "dense_dsb_batch",
+        "speedup": 1.0995142167975218,
+        "bucket": "faster"
+      },
+      {
+        "query": "q65",
+        "n": 7,
+        "default_ms": 9247.982,
+        "routed_ms": 9247.982,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q66",
+        "n": 7,
+        "default_ms": 8016.9490000000005,
+        "routed_ms": 3346.5265,
+        "method": "dense_bsb",
+        "speedup": 2.395603023015058,
+        "bucket": "faster"
+      },
+      {
+        "query": "q67",
+        "n": 7,
+        "default_ms": 238.093,
+        "routed_ms": 238.093,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q68",
+        "n": 7,
+        "default_ms": 12668.7805,
+        "routed_ms": 10776.7555,
+        "method": "dense_bsb",
+        "speedup": 1.1755653638054608,
+        "bucket": "faster"
+      },
+      {
+        "query": "q69",
+        "n": 10,
+        "default_ms": 389.2865,
+        "routed_ms": 370.851,
+        "method": "dense_bsb_batch",
+        "speedup": 1.049711339594608,
+        "bucket": "faster"
+      },
+      {
+        "query": "q70",
+        "n": 10,
+        "default_ms": 182.8205,
+        "routed_ms": 170.978,
+        "method": "dense_dsb_batch",
+        "speedup": 1.0692632970323668,
+        "bucket": "faster"
+      },
+      {
+        "query": "q71",
+        "n": 10,
+        "default_ms": 1187.829,
+        "routed_ms": 1187.829,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q72",
+        "n": 10,
+        "default_ms": 8599.6315,
+        "routed_ms": 8462.1175,
+        "method": "dense_bsb_batch",
+        "speedup": 1.0162505424912853,
+        "bucket": "faster"
+      },
+      {
+        "query": "q73",
+        "n": 10,
+        "default_ms": 2588.7715,
+        "routed_ms": 2588.7715,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q74",
+        "n": 10,
+        "default_ms": 1934.7655,
+        "routed_ms": 1597.4265,
+        "method": "dense_bsb",
+        "speedup": 1.211176539264874,
+        "bucket": "faster"
+      },
+      {
+        "query": "q75",
+        "n": 10,
+        "default_ms": 1185.8475,
+        "routed_ms": 1301.214,
+        "method": "dense_simcim_batch",
+        "speedup": 0.9113393338835888,
+        "bucket": "slower"
+      },
+      {
+        "query": "q76",
+        "n": 9,
+        "default_ms": 34.5805,
+        "routed_ms": 34.5805,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q77",
+        "n": 9,
+        "default_ms": 31.8125,
+        "routed_ms": 31.8125,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q78",
+        "n": 9,
+        "default_ms": 33.468500000000006,
+        "routed_ms": 33.468500000000006,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q79",
+        "n": 11,
+        "default_ms": 342.8855,
+        "routed_ms": 342.8855,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q80",
+        "n": 11,
+        "default_ms": 243.993,
+        "routed_ms": 236.83749999999998,
+        "method": "dense_dsb_batch",
+        "speedup": 1.0302126985802502,
+        "bucket": "faster"
+      },
+      {
+        "query": "q81",
+        "n": 11,
+        "default_ms": 1040.1570000000002,
+        "routed_ms": 657.7625,
+        "method": "dense_simcim_batch",
+        "speedup": 1.5813564926550239,
+        "bucket": "faster"
+      },
+      {
+        "query": "q82",
+        "n": 11,
+        "default_ms": 658.204,
+        "routed_ms": 757.1034999999999,
+        "method": "dense_simcim_batch",
+        "speedup": 0.8693712286365074,
+        "bucket": "slower"
+      },
+      {
+        "query": "q83",
+        "n": 11,
+        "default_ms": 221.9845,
+        "routed_ms": 221.9845,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q84",
+        "n": 11,
+        "default_ms": 21.378999999999998,
+        "routed_ms": 21.378999999999998,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q85",
+        "n": 11,
+        "default_ms": 293.299,
+        "routed_ms": 293.299,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q86",
+        "n": 12,
+        "default_ms": 331.01,
+        "routed_ms": 207.6865,
+        "method": "dense_dsb_batch",
+        "speedup": 1.5937964191220904,
+        "bucket": "faster"
+      },
+      {
+        "query": "q87",
+        "n": 12,
+        "default_ms": 15.652999999999999,
+        "routed_ms": 13.2795,
+        "method": "dense_bsb_batch",
+        "speedup": 1.1787341390865618,
+        "bucket": "faster"
+      },
+      {
+        "query": "q88",
+        "n": 9,
+        "default_ms": 2776.2205,
+        "routed_ms": 2285.5775000000003,
+        "method": "dense_bsb",
+        "speedup": 1.21466915910749,
+        "bucket": "faster"
+      },
+      {
+        "query": "q89",
+        "n": 9,
+        "default_ms": 275.1245,
+        "routed_ms": 154.24349999999998,
+        "method": "dense_simcim_batch",
+        "speedup": 1.7837023926453954,
+        "bucket": "faster"
+      },
+      {
+        "query": "q90",
+        "n": 9,
+        "default_ms": 8688.199,
+        "routed_ms": 8447.488000000001,
+        "method": "dense_simcim_batch",
+        "speedup": 1.0284949798093823,
+        "bucket": "faster"
+      },
+      {
+        "query": "q91",
+        "n": 12,
+        "default_ms": 15080.74,
+        "routed_ms": 746.6305,
+        "method": "dense_dsb_batch",
+        "speedup": 20.198398002760403,
+        "bucket": "faster"
+      },
+      {
+        "query": "q92",
+        "n": 12,
+        "default_ms": 66.09,
+        "routed_ms": 51.689499999999995,
+        "method": "dense_dsb_batch",
+        "speedup": 1.2785962332775518,
+        "bucket": "faster"
+      },
+      {
+        "query": "q93",
+        "n": 12,
+        "default_ms": 3960.091,
+        "routed_ms": 1777.8415,
+        "method": "dense_bsb",
+        "speedup": 2.227471346573921,
+        "bucket": "faster"
+      },
+      {
+        "query": "q94",
+        "n": 12,
+        "default_ms": 12.5985,
+        "routed_ms": 12.5985,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q95",
+        "n": 12,
+        "default_ms": 5.390499999999999,
+        "routed_ms": 5.390499999999999,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "short"
+      },
+      {
+        "query": "q96",
+        "n": 12,
+        "default_ms": 18.5345,
+        "routed_ms": 19.7455,
+        "method": "dense_simcim_batch",
+        "speedup": 0.9386695702818364,
+        "bucket": "slower"
+      },
+      {
+        "query": "q97",
+        "n": 14,
+        "default_ms": 548.8140000000001,
+        "routed_ms": 407.70050000000003,
+        "method": "dense_dsb_batch",
+        "speedup": 1.3461204977673562,
+        "bucket": "faster"
+      },
+      {
+        "query": "q98",
+        "n": 14,
+        "default_ms": 332.337,
+        "routed_ms": 332.337,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q99",
+        "n": 14,
+        "default_ms": 1165.424,
+        "routed_ms": 516.4195,
+        "method": "dense_dsb_batch",
+        "speedup": 2.256738949633002,
+        "bucket": "faster"
+      },
+      {
+        "query": "q100",
+        "n": 17,
+        "default_ms": 15.348500000000001,
+        "routed_ms": 15.348500000000001,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q101",
+        "n": 17,
+        "default_ms": 8.0945,
+        "routed_ms": 8.0945,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "short"
+      },
+      {
+        "query": "q102",
+        "n": 17,
+        "default_ms": 182.63549999999998,
+        "routed_ms": 115.661,
+        "method": "dense_simcim_batch",
+        "speedup": 1.579058628232507,
+        "bucket": "faster"
+      },
+      {
+        "query": "q103",
+        "n": 12,
+        "default_ms": 6016.324500000001,
+        "routed_ms": 864.476,
+        "method": "dense_bsb",
+        "speedup": 6.959504370277487,
+        "bucket": "faster"
+      },
+      {
+        "query": "q104",
+        "n": 12,
+        "default_ms": 433.791,
+        "routed_ms": 87.7855,
+        "method": "dense_bsb",
+        "speedup": 4.941488058961902,
+        "bucket": "faster"
+      },
+      {
+        "query": "q105",
+        "n": 12,
+        "default_ms": 5164.552,
+        "routed_ms": 2059.1615,
+        "method": "dense_bsb",
+        "speedup": 2.508084965652281,
+        "bucket": "faster"
+      },
+      {
+        "query": "q106",
+        "n": 11,
+        "default_ms": 1824.547,
+        "routed_ms": 298.701,
+        "method": "dense_bsb",
+        "speedup": 6.108272151750413,
+        "bucket": "faster"
+      },
+      {
+        "query": "q107",
+        "n": 11,
+        "default_ms": 392.7105,
+        "routed_ms": 14.754000000000001,
+        "method": "dense_bsb",
+        "speedup": 26.617222448149654,
+        "bucket": "faster"
+      },
+      {
+        "query": "q108",
+        "n": 11,
+        "default_ms": 1839.5375,
+        "routed_ms": 306.051,
+        "method": "dense_bsb",
+        "speedup": 6.0105586977333845,
+        "bucket": "faster"
+      },
+      {
+        "query": "q109",
+        "n": 6,
+        "default_ms": 4.733499999999999,
+        "routed_ms": 4.733499999999999,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "short"
+      },
+      {
+        "query": "q110",
+        "n": 6,
+        "default_ms": 112.8355,
+        "routed_ms": 139.387,
+        "method": "dense_simcim_batch",
+        "speedup": 0.8095123648546851,
+        "bucket": "slower"
+      },
+      {
+        "query": "q111",
+        "n": 14,
+        "default_ms": 16.781,
+        "routed_ms": 8.581499999999998,
+        "method": "dense_dsb_batch",
+        "speedup": 1.9554856377090255,
+        "bucket": "faster"
+      },
+      {
+        "query": "q112",
+        "n": 14,
+        "default_ms": 26.964,
+        "routed_ms": 4.061,
+        "method": "dense_dsb_batch",
+        "speedup": 6.6397439054420095,
+        "bucket": "faster"
+      },
+      {
+        "query": "q113",
+        "n": 14,
+        "default_ms": 63.272,
+        "routed_ms": 10.870000000000001,
+        "method": "dense_simcim_batch",
+        "speedup": 5.820791168353265,
+        "bucket": "faster"
+      }
+    ]
+  },
+  "ceb": {
+    "name": "CEB",
+    "catalog_size": 80,
+    "measured": 79,
+    "default_ms": 483982.97599999997,
+    "routed_ms": 361673.3,
+    "strict_ms": 348550.898,
+    "speedup": 1.3381772334313868,
+    "strict_speedup": 1.3885575357203641,
+    "saved_ms": 122309.67599999998,
+    "strict_saved_ms": 135432.07799999998,
+    "median_speedup": 1.0,
+    "counts": {
+      "faster": 18,
+      "slower": 13,
+      "short": 0,
+      "out": 48,
+      "participating": 31
+    },
+    "bins_all": [
+      {
+        "label": "<0.5",
+        "count": 0
+      },
+      {
+        "label": "0.5–0.8",
+        "count": 0
+      },
+      {
+        "label": "0.8–1",
+        "count": 13
+      },
+      {
+        "label": "1–1.25",
+        "count": 54
+      },
+      {
+        "label": "1.25–2",
+        "count": 6
+      },
+      {
+        "label": "2–4",
+        "count": 2
+      },
+      {
+        "label": "4–8",
+        "count": 3
+      },
+      {
+        "label": "≥8",
+        "count": 1
+      }
+    ],
+    "bins_participating": [
+      {
+        "label": "<0.5",
+        "count": 0
+      },
+      {
+        "label": "0.5–0.8",
+        "count": 0
+      },
+      {
+        "label": "0.8–1",
+        "count": 13
+      },
+      {
+        "label": "1–1.25",
+        "count": 6
+      },
+      {
+        "label": "1.25–2",
+        "count": 6
+      },
+      {
+        "label": "2–4",
+        "count": 2
+      },
+      {
+        "label": "4–8",
+        "count": 3
+      },
+      {
+        "label": "≥8",
+        "count": 1
+      }
+    ],
+    "waterfall": [
+      {
+        "query": "q80",
+        "saved_ms": 98257.59199999999,
+        "speedup": 4.292760509658495,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "default_ms": 128098.0835,
+        "routed_ms": 29840.4915
+      },
+      {
+        "query": "q68",
+        "saved_ms": 10949.906500000001,
+        "speedup": 1.8735313628557813,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "default_ms": 23485.125,
+        "routed_ms": 12535.218499999999
+      },
+      {
+        "query": "q45",
+        "saved_ms": 8969.510999999999,
+        "speedup": 5.201418161327327,
+        "method": "dense_bsb",
+        "default_ms": 11104.387999999999,
+        "routed_ms": 2134.877
+      },
+      {
+        "query": "q69",
+        "saved_ms": 2679.3915000000006,
+        "speedup": 1.598411526594099,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "default_ms": 7156.898,
+        "routed_ms": 4477.5064999999995
+      },
+      {
+        "query": "q62",
+        "saved_ms": 2663.2179999999994,
+        "speedup": 1.8019921987573297,
+        "method": "dense_bsb",
+        "default_ms": 5983.971,
+        "routed_ms": 3320.753
+      },
+      {
+        "query": "q48",
+        "saved_ms": 2455.8765,
+        "speedup": 11.25371068552175,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "default_ms": 2695.3875,
+        "routed_ms": 239.51100000000002
+      },
+      {
+        "query": "q36",
+        "saved_ms": 2183.3894999999993,
+        "speedup": 1.4810504240607445,
+        "method": "dense_bsb",
+        "default_ms": 6722.1849999999995,
+        "routed_ms": 4538.7955
+      },
+      {
+        "query": "q53",
+        "saved_ms": 1782.2445000000002,
+        "speedup": 4.815515585912788,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "default_ms": 2249.349,
+        "routed_ms": 467.10450000000003
+      },
+      {
+        "query": "q57",
+        "saved_ms": 1781.1099999999997,
+        "speedup": 1.2655798199238468,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "default_ms": 8487.606,
+        "routed_ms": 6706.496
+      },
+      {
+        "query": "q43",
+        "saved_ms": 1353.8495000000003,
+        "speedup": 2.112909583307131,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "default_ms": 2570.3450000000003,
+        "routed_ms": 1216.4955
+      }
+    ],
+    "queries": [
+      {
+        "query": "q1",
+        "n": 9,
+        "default_ms": 1253.586,
+        "routed_ms": 1253.586,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q2",
+        "n": 9,
+        "default_ms": 3226.5585,
+        "routed_ms": 3226.5585,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q3",
+        "n": 9,
+        "default_ms": 16473.805,
+        "routed_ms": 16473.805,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q4",
+        "n": 9,
+        "default_ms": 294.4815,
+        "routed_ms": 294.4815,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q5",
+        "n": 9,
+        "default_ms": 1186.056,
+        "routed_ms": 1186.056,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q6",
+        "n": 11,
+        "default_ms": 4161.463,
+        "routed_ms": 4161.463,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q7",
+        "n": 11,
+        "default_ms": 5909.481,
+        "routed_ms": 5909.481,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q8",
+        "n": 11,
+        "default_ms": 3002.2695,
+        "routed_ms": 3002.2695,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q9",
+        "n": 11,
+        "default_ms": 9173.555,
+        "routed_ms": 11179.2085,
+        "method": "dense_bsb",
+        "speedup": 0.8205907421800032,
+        "bucket": "slower"
+      },
+      {
+        "query": "q10",
+        "n": 11,
+        "default_ms": 1209.4545,
+        "routed_ms": 1209.4545,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q11",
+        "n": 11,
+        "default_ms": 79.5935,
+        "routed_ms": 79.5935,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q12",
+        "n": 11,
+        "default_ms": 87.66399999999999,
+        "routed_ms": 87.66399999999999,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q13",
+        "n": 11,
+        "default_ms": 1792.4135,
+        "routed_ms": 1792.4135,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q14",
+        "n": 11,
+        "default_ms": 604.903,
+        "routed_ms": 604.903,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q15",
+        "n": 11,
+        "default_ms": 1286.06,
+        "routed_ms": 1286.06,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q16",
+        "n": 9,
+        "default_ms": 175.341,
+        "routed_ms": 165.4075,
+        "method": "dense_bsb",
+        "speedup": 1.0600547133594305,
+        "bucket": "faster"
+      },
+      {
+        "query": "q17",
+        "n": 9,
+        "default_ms": 235.5865,
+        "routed_ms": 235.5865,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q18",
+        "n": 9,
+        "default_ms": 257.9355,
+        "routed_ms": 307.6195,
+        "method": "dense_bsb",
+        "speedup": 0.8384887824081373,
+        "bucket": "slower"
+      },
+      {
+        "query": "q19",
+        "n": 9,
+        "default_ms": 159.95299999999997,
+        "routed_ms": 159.95299999999997,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q20",
+        "n": 9,
+        "default_ms": 161.68650000000002,
+        "routed_ms": 160.2865,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 1.0087343600365597,
+        "bucket": "faster"
+      },
+      {
+        "query": "q21",
+        "n": 10,
+        "default_ms": 598.0329999999999,
+        "routed_ms": 598.0329999999999,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q22",
+        "n": 10,
+        "default_ms": 606.319,
+        "routed_ms": 606.319,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q23",
+        "n": 10,
+        "default_ms": 10.101500000000001,
+        "routed_ms": 10.101500000000001,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q24",
+        "n": 10,
+        "default_ms": 13.575500000000002,
+        "routed_ms": 13.575500000000002,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q25",
+        "n": 10,
+        "default_ms": 456.7545,
+        "routed_ms": 456.7545,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q26",
+        "n": 10,
+        "default_ms": 4889.766,
+        "routed_ms": 4889.766,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q27",
+        "n": 10,
+        "default_ms": 748.509,
+        "routed_ms": 748.509,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q28",
+        "n": 10,
+        "default_ms": 1179.4185,
+        "routed_ms": 1179.4185,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q29",
+        "n": 10,
+        "default_ms": 2428.6440000000002,
+        "routed_ms": 2754.6175000000003,
+        "method": "dense_bsb",
+        "speedup": 0.8816628805995751,
+        "bucket": "slower"
+      },
+      {
+        "query": "q30",
+        "n": 10,
+        "default_ms": 337.7885,
+        "routed_ms": 337.7885,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q31",
+        "n": 6,
+        "default_ms": 1800.5475000000001,
+        "routed_ms": 1718.362,
+        "method": "dense_bsb",
+        "speedup": 1.0478278150936764,
+        "bucket": "faster"
+      },
+      {
+        "query": "q32",
+        "n": 6,
+        "default_ms": 57.1545,
+        "routed_ms": 56.44499999999999,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 1.0125697581716717,
+        "bucket": "faster"
+      },
+      {
+        "query": "q33",
+        "n": 6,
+        "default_ms": 168.236,
+        "routed_ms": 168.236,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q34",
+        "n": 6,
+        "default_ms": 317.9925,
+        "routed_ms": 317.9925,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q35",
+        "n": 6,
+        "default_ms": 735.2785,
+        "routed_ms": 856.7104999999999,
+        "method": "dense_bsb",
+        "speedup": 0.8582578362235552,
+        "bucket": "slower"
+      },
+      {
+        "query": "q36",
+        "n": 10,
+        "default_ms": 6722.1849999999995,
+        "routed_ms": 4538.7955,
+        "method": "dense_bsb",
+        "speedup": 1.4810504240607445,
+        "bucket": "faster"
+      },
+      {
+        "query": "q37",
+        "n": 10,
+        "default_ms": 349.91150000000005,
+        "routed_ms": 324.1905,
+        "method": "dense_bsb",
+        "speedup": 1.0793391539850798,
+        "bucket": "faster"
+      },
+      {
+        "query": "q38",
+        "n": 10,
+        "default_ms": 3500.5235000000002,
+        "routed_ms": 3500.5235000000002,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q39",
+        "n": 10,
+        "default_ms": 1190.281,
+        "routed_ms": 443.36,
+        "method": "dense_bsb",
+        "speedup": 2.6846828762179715,
+        "bucket": "faster"
+      },
+      {
+        "query": "q40",
+        "n": 10,
+        "default_ms": 1528.972,
+        "routed_ms": 1528.972,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q41",
+        "n": 14,
+        "default_ms": 3617.3320000000003,
+        "routed_ms": 2776.803,
+        "method": "dense_bsb",
+        "speedup": 1.302696662312739,
+        "bucket": "faster"
+      },
+      {
+        "query": "q42",
+        "n": 14,
+        "default_ms": 4117.5615,
+        "routed_ms": 3468.9719999999998,
+        "method": "dense_bsb",
+        "speedup": 1.1869687907541484,
+        "bucket": "faster"
+      },
+      {
+        "query": "q43",
+        "n": 14,
+        "default_ms": 2570.3450000000003,
+        "routed_ms": 1216.4955,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 2.112909583307131,
+        "bucket": "faster"
+      },
+      {
+        "query": "q44",
+        "n": 14,
+        "default_ms": 1613.1745,
+        "routed_ms": 1991.748,
+        "method": "dense_bsb",
+        "speedup": 0.8099290171246564,
+        "bucket": "slower"
+      },
+      {
+        "query": "q45",
+        "n": 14,
+        "default_ms": 11104.387999999999,
+        "routed_ms": 2134.877,
+        "method": "dense_bsb",
+        "speedup": 5.201418161327327,
+        "bucket": "faster"
+      },
+      {
+        "query": "q46",
+        "n": 16,
+        "default_ms": 8557.02,
+        "routed_ms": 8582.6705,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 0.9970113614404748,
+        "bucket": "slower"
+      },
+      {
+        "query": "q47",
+        "n": 16,
+        "default_ms": 5904.1494999999995,
+        "routed_ms": 5904.1494999999995,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q48",
+        "n": 16,
+        "default_ms": 2695.3875,
+        "routed_ms": 239.51100000000002,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 11.25371068552175,
+        "bucket": "faster"
+      },
+      {
+        "query": "q49",
+        "n": 16,
+        "default_ms": 2249.931,
+        "routed_ms": 2249.931,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q51",
+        "n": 12,
+        "default_ms": 53379.494,
+        "routed_ms": 56819.076499999996,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 0.9394643012193273,
+        "bucket": "slower"
+      },
+      {
+        "query": "q52",
+        "n": 12,
+        "default_ms": 6209.478,
+        "routed_ms": 6209.478,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q53",
+        "n": 12,
+        "default_ms": 2249.349,
+        "routed_ms": 467.10450000000003,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 4.815515585912788,
+        "bucket": "faster"
+      },
+      {
+        "query": "q54",
+        "n": 12,
+        "default_ms": 4829.9555,
+        "routed_ms": 4829.9555,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q55",
+        "n": 12,
+        "default_ms": 840.0365,
+        "routed_ms": 840.0365,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q56",
+        "n": 9,
+        "default_ms": 2170.9245,
+        "routed_ms": 2170.9245,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q57",
+        "n": 9,
+        "default_ms": 8487.606,
+        "routed_ms": 6706.496,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 1.2655798199238468,
+        "bucket": "faster"
+      },
+      {
+        "query": "q58",
+        "n": 9,
+        "default_ms": 22558.6695,
+        "routed_ms": 22558.6695,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q59",
+        "n": 9,
+        "default_ms": 16774.4505,
+        "routed_ms": 17264.066,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 0.9716396183842207,
+        "bucket": "slower"
+      },
+      {
+        "query": "q60",
+        "n": 9,
+        "default_ms": 2098.9,
+        "routed_ms": 2098.9,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q61",
+        "n": 9,
+        "default_ms": 1477.3055,
+        "routed_ms": 1560.589,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 0.9466332903794658,
+        "bucket": "slower"
+      },
+      {
+        "query": "q62",
+        "n": 9,
+        "default_ms": 5983.971,
+        "routed_ms": 3320.753,
+        "method": "dense_bsb",
+        "speedup": 1.8019921987573297,
+        "bucket": "faster"
+      },
+      {
+        "query": "q63",
+        "n": 9,
+        "default_ms": 1413.646,
+        "routed_ms": 1413.646,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q64",
+        "n": 9,
+        "default_ms": 2659.1655,
+        "routed_ms": 3055.582,
+        "method": "dense_bsb",
+        "speedup": 0.8702648137081578,
+        "bucket": "slower"
+      },
+      {
+        "query": "q65",
+        "n": 9,
+        "default_ms": 11282.269499999999,
+        "routed_ms": 12718.3515,
+        "method": "dense_bsb",
+        "speedup": 0.8870858381292573,
+        "bucket": "slower"
+      },
+      {
+        "query": "q66",
+        "n": 7,
+        "default_ms": 2530.3500000000004,
+        "routed_ms": 2530.3500000000004,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q67",
+        "n": 7,
+        "default_ms": 2852.7485,
+        "routed_ms": 2852.7485,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q68",
+        "n": 7,
+        "default_ms": 23485.125,
+        "routed_ms": 12535.218499999999,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 1.8735313628557813,
+        "bucket": "faster"
+      },
+      {
+        "query": "q69",
+        "n": 7,
+        "default_ms": 7156.898,
+        "routed_ms": 4477.5064999999995,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 1.598411526594099,
+        "bucket": "faster"
+      },
+      {
+        "query": "q70",
+        "n": 7,
+        "default_ms": 2983.425,
+        "routed_ms": 2983.425,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q71",
+        "n": 10,
+        "default_ms": 5216.2905,
+        "routed_ms": 5216.2905,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q72",
+        "n": 10,
+        "default_ms": 7851.405,
+        "routed_ms": 8528.3675,
+        "method": "dense_bsb",
+        "speedup": 0.9206222644603436,
+        "bucket": "slower"
+      },
+      {
+        "query": "q73",
+        "n": 10,
+        "default_ms": 3082.2855,
+        "routed_ms": 3082.2855,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q74",
+        "n": 10,
+        "default_ms": 3157.796,
+        "routed_ms": 3157.796,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q75",
+        "n": 10,
+        "default_ms": 16598.6255,
+        "routed_ms": 20292.118,
+        "method": "dense_bsb",
+        "speedup": 0.8179838841859681,
+        "bucket": "slower"
+      },
+      {
+        "query": "q76",
+        "n": 12,
+        "default_ms": 15287.78,
+        "routed_ms": 15287.78,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q77",
+        "n": 12,
+        "default_ms": 449.6655,
+        "routed_ms": 449.6655,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q78",
+        "n": 12,
+        "default_ms": 1740.943,
+        "routed_ms": 1740.943,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q79",
+        "n": 12,
+        "default_ms": 275.207,
+        "routed_ms": 275.207,
+        "method": null,
+        "speedup": 1.0,
+        "bucket": "out"
+      },
+      {
+        "query": "q80",
+        "n": 12,
+        "default_ms": 128098.0835,
+        "routed_ms": 29840.4915,
+        "method": "qdbo_simcim_semantic_SLACK_i1",
+        "speedup": 4.292760509658495,
+        "bucket": "faster"
+      }
+    ]
+  },
+  "ceb_without_q80": 1.0724825375426974,
+  "frozen_six": [
+    {
+      "query": "q7",
+      "label": "goo",
+      "method": "goo",
+      "speedup": 19.807483664159783,
+      "default_ms": 160.6585,
+      "exec_ms": 8.111
+    },
+    {
+      "query": "q24",
+      "label": "qaia",
+      "method": "qdbo_simcim_semantic_SLACK_i1",
+      "speedup": 3.0308850392610096,
+      "default_ms": 350.0945,
+      "exec_ms": 115.509
+    },
+    {
+      "query": "q27",
+      "label": "qaia",
+      "method": "qdbo_simcim_semantic_PRED_i1",
+      "speedup": 5.537163204146737,
+      "default_ms": 1202.8435,
+      "exec_ms": 217.231
+    },
+    {
+      "query": "q45",
+      "label": "qaia",
+      "method": "dense_bsb",
+      "speedup": 2.1595906863159544,
+      "default_ms": 1213.298,
+      "exec_ms": 561.8185
+    },
+    {
+      "query": "q46",
+      "label": "qaia",
+      "method": "qdbo_simcim_semantic_SLACK_i1",
+      "speedup": 5.320261232691764,
+      "default_ms": 338.89,
+      "exec_ms": 63.698
+    },
+    {
+      "query": "q47",
+      "label": "qaia",
+      "method": "qdbo_simcim_semantic_PRED_i1",
+      "speedup": 2.680940228677225,
+      "default_ms": 321.4635,
+      "exec_ms": 119.90700000000001
+    }
+  ],
+  "frozen_six_median": 4.175573135976387,
+  "frozen_six_note": "q7 的顺序与贪心相同，记在贪心名下。",
+  "pathways": [
+    {
+      "id": "A",
+      "title": "JOB 回放",
+      "status": "命中",
+      "text": "冻结六条的倍数中位数是 4.176。回放另有贪心查询 q21。",
+      "rows": [
+        {
+          "query": "q7",
+          "label": "goo",
+          "method": "goo",
+          "speedup": 19.807483664159783,
+          "default_ms": 160.6585,
+          "exec_ms": 8.111
+        },
+        {
+          "query": "q24",
+          "label": "qaia",
+          "method": "qdbo_simcim_semantic_SLACK_i1",
+          "speedup": 3.0308850392610096,
+          "default_ms": 350.0945,
+          "exec_ms": 115.509
+        },
+        {
+          "query": "q27",
+          "label": "qaia",
+          "method": "qdbo_simcim_semantic_PRED_i1",
+          "speedup": 5.537163204146737,
+          "default_ms": 1202.8435,
+          "exec_ms": 217.231
+        },
+        {
+          "query": "q45",
+          "label": "qaia",
+          "method": "dense_bsb",
+          "speedup": 2.1595906863159544,
+          "default_ms": 1213.298,
+          "exec_ms": 561.8185
+        },
+        {
+          "query": "q46",
+          "label": "qaia",
+          "method": "qdbo_simcim_semantic_SLACK_i1",
+          "speedup": 5.320261232691764,
+          "default_ms": 338.89,
+          "exec_ms": 63.698
+        },
+        {
+          "query": "q47",
+          "label": "qaia",
+          "method": "qdbo_simcim_semantic_PRED_i1",
+          "speedup": 2.680940228677225,
+          "default_ms": 321.4635,
+          "exec_ms": 119.90700000000001
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "title": "CEB 三方法",
+      "status": "部分过半",
+      "text": "去掉总代价门控后，贪心过半 8 条，SLACK 5 条，稠密 bSB 2 条。两种 QAIA 配置都没有到 8 条。",
+      "rows": [
+        {
+          "query": "q48",
+          "method": "qdbo_simcim_semantic_SLACK_i1",
+          "speedup": 11.25371068552175,
+          "default_ms": 2695.3875,
+          "exec_ms": 239.51100000000002
+        },
+        {
+          "query": "q45",
+          "method": "dense_bsb",
+          "speedup": 5.201418161327327,
+          "default_ms": 11104.387999999999,
+          "exec_ms": 2134.877
+        },
+        {
+          "query": "q53",
+          "method": "qdbo_simcim_semantic_SLACK_i1",
+          "speedup": 4.815515585912788,
+          "default_ms": 2249.349,
+          "exec_ms": 467.10450000000003
+        },
+        {
+          "query": "q46",
+          "method": "goo",
+          "speedup": 4.541701608194894,
+          "default_ms": 8557.02,
+          "exec_ms": 1884.1
+        },
+        {
+          "query": "q80",
+          "method": "qdbo_simcim_semantic_SLACK_i1",
+          "speedup": 4.292760509658495,
+          "default_ms": 128098.0835,
+          "exec_ms": 29840.4915
+        },
+        {
+          "query": "q49",
+          "method": "goo",
+          "speedup": 4.00629452687772,
+          "default_ms": 2249.931,
+          "exec_ms": 561.5989999999999
+        },
+        {
+          "query": "q45",
+          "method": "goo",
+          "speedup": 3.5292252963258597,
+          "default_ms": 11104.387999999999,
+          "exec_ms": 3146.4094999999998
+        },
+        {
+          "query": "q38",
+          "method": "goo",
+          "speedup": 3.057434043541831,
+          "default_ms": 3500.5235000000002,
+          "exec_ms": 1144.922
+        },
+        {
+          "query": "q53",
+          "method": "goo",
+          "speedup": 2.928982860491235,
+          "default_ms": 2249.349,
+          "exec_ms": 767.9625
+        },
+        {
+          "query": "q39",
+          "method": "goo",
+          "speedup": 2.767699503443112,
+          "default_ms": 1190.281,
+          "exec_ms": 430.0615
+        },
+        {
+          "query": "q39",
+          "method": "dense_bsb",
+          "speedup": 2.6846828762179715,
+          "default_ms": 1190.281,
+          "exec_ms": 443.36
+        },
+        {
+          "query": "q45",
+          "method": "qdbo_simcim_semantic_SLACK_i1",
+          "speedup": 2.178550755231679,
+          "default_ms": 11104.387999999999,
+          "exec_ms": 5097.1445
+        },
+        {
+          "query": "q40",
+          "method": "goo",
+          "speedup": 2.1670455640657864,
+          "default_ms": 1528.972,
+          "exec_ms": 705.556
+        },
+        {
+          "query": "q41",
+          "method": "goo",
+          "speedup": 2.131504151691185,
+          "default_ms": 3617.3320000000003,
+          "exec_ms": 1697.0795
+        },
+        {
+          "query": "q43",
+          "method": "qdbo_simcim_semantic_SLACK_i1",
+          "speedup": 2.112909583307131,
+          "default_ms": 2570.3450000000003,
+          "exec_ms": 1216.4955
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "title": "20 条大连接",
+      "status": "部分过半",
+      "text": "表数不少于 12、原先没有连接顺序执行的 20 条。提示全部生效。QAIA 整数顺序与贪心不同。",
+      "rows": [
+        {
+          "query": "q103",
+          "method": "dense_bsb",
+          "speedup": 6.959504370277487,
+          "default_ms": 6016.324500000001,
+          "exec_ms": 864.476
+        },
+        {
+          "query": "q104",
+          "method": "goo",
+          "speedup": 5.714731745874913,
+          "default_ms": 433.791,
+          "exec_ms": 75.9075
+        },
+        {
+          "query": "q104",
+          "method": "dense_bsb",
+          "speedup": 4.941488058961902,
+          "default_ms": 433.791,
+          "exec_ms": 87.7855
+        },
+        {
+          "query": "q103",
+          "method": "goo",
+          "speedup": 4.293835295763349,
+          "default_ms": 6016.324500000001,
+          "exec_ms": 1401.154
+        },
+        {
+          "query": "q91",
+          "method": "goo",
+          "speedup": 3.053683882280998,
+          "default_ms": 15080.74,
+          "exec_ms": 4938.54
+        },
+        {
+          "query": "q105",
+          "method": "dense_bsb",
+          "speedup": 2.508084965652281,
+          "default_ms": 5164.552,
+          "exec_ms": 2059.1615
+        },
+        {
+          "query": "q103",
+          "method": "qdbo_simcim_semantic_SLACK_i1",
+          "speedup": 2.4657436473947256,
+          "default_ms": 6016.324500000001,
+          "exec_ms": 2439.9635
+        },
+        {
+          "query": "q93",
+          "method": "dense_bsb",
+          "speedup": 2.227471346573921,
+          "default_ms": 3960.091,
+          "exec_ms": 1777.8415
+        },
+        {
+          "query": "q93",
+          "method": "qdbo_simcim_semantic_SLACK_i1",
+          "speedup": 2.2080904582574554,
+          "default_ms": 3960.091,
+          "exec_ms": 1793.446
+        },
+        {
+          "query": "q105",
+          "method": "goo",
+          "speedup": 2.1298263412059204,
+          "default_ms": 5164.552,
+          "exec_ms": 2424.87
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "title": "过滤列相关",
+      "status": "未通过",
+      "text": "真值左深动态规划写回更快。同一矩阵上的 SimCIM 没有把它解出来。"
+    },
+    {
+      "id": "E",
+      "title": "参与率",
+      "status": "总时间",
+      "text": "门槛改到 10 毫秒和默认速度的 80%。总时间比上升，中位数仍停在 1。"
+    },
+    {
+      "id": "S",
+      "title": "链与星",
+      "status": "无执行",
+      "text": "合成查询 12 条。记录里没有默认执行时间，参与条数是 0。"
+    }
+  ],
+  "correlation": {
+    "accepted": false,
+    "simcim_true": 0.9952862751113932,
+    "dp_true": 5.35169284991189,
+    "control_dp": 1.0772090620951025
+  },
+  "index": {
+    "status": "no_extra_effect",
+    "solver_s": 0.018449987001076806,
+    "empty_ms": 169.88205300003756,
+    "qaia_ms": 83.39555100246798,
+    "greedy_ms": 83.39555100246798,
+    "dp_ms": 83.71873698342824,
+    "gap_s": 0.0003231859809602611,
+    "same_indexes": true,
+    "indexes": [
+      "li_ship",
+      "li_part"
+    ]
+  },
+  "sqlite": {
+    "default_ms": 177.85,
+    "qaia_ms": 9.3,
+    "solver_ms": 203.19,
+    "e2e_ms": 212.48,
+    "speedup": 19.132,
+    "order": "t1,t0,t2,t3,t4,t5"
+  },
+  "gates": {
+    "JOB": {
+      "missing": 0,
+      "short": 11,
+      "hint": 0,
+      "signature": 1,
+      "goo": 0,
+      "slow": 25,
+      "passed": 76,
+      "total": 113
+    },
+    "CEB": {
+      "missing": 1,
+      "short": 0,
+      "hint": 47,
+      "signature": 0,
+      "goo": 1,
+      "slow": 0,
+      "passed": 31,
+      "total": 80
+    }
+  },
+  "literature": [
+    {
+      "id": "zeng-qaia",
+      "year": "2024",
+      "title": "Performance of quantum annealing inspired algorithms",
+      "authors": "Zeng 等",
+      "venue": "Communications Physics 7, 249",
+      "href": "https://doi.org/10.1038/s42005-024-01705-7",
+      "claim": "QAIA 指模拟相干伊辛机和模拟分叉。基准是最大割，不是数据库执行时间。",
+      "scope": "求解器"
+    },
+    {
+      "id": "leis-job",
+      "year": "2015",
+      "title": "How Good Are Query Optimizers, Really?",
+      "authors": "Leis 等",
+      "venue": "PVLDB 9(3)",
+      "href": "https://doi.org/10.14778/2850583.2850594",
+      "claim": "JOB：2013 年 IMDb 上的 113 条多表连接，用来暴露优化器选错计划。",
+      "scope": "基准"
+    },
+    {
+      "id": "schoenberger-da",
+      "year": "2023",
+      "title": "Quantum-Inspired Digital Annealing for Join Ordering",
+      "authors": "Schönberger、Trummer、Mauerer",
+      "venue": "PVLDB 17(3)",
+      "href": "https://doi.org/10.14778/3632093.3632112",
+      "claim": "富士通数字退火器做连接顺序，规模到大约 50 个关系。这是他们的求解器结果。",
+      "scope": "文献"
+    },
+    {
+      "id": "nayak",
+      "year": "2024",
+      "title": "Quantum Join Ordering by Splitting the Search Space of QUBO Problems",
+      "authors": "Nayak 等",
+      "venue": "Datenbank-Spektrum",
+      "href": "https://doi.org/10.1007/s13222-024-00468-3",
+      "claim": "拆开搜索空间后，量子退火大约做到 7 张表。对象仍是 SQL。",
+      "scope": "文献"
+    },
+    {
+      "id": "qdbo",
+      "year": "2026",
+      "title": "QDBO: A Real-time Quantum-augmented Database System Optimizer",
+      "authors": "Liu、Kumar、Spedalieri、Sabek",
+      "venue": "PVLDB 19:3606",
+      "href": "https://github.com/ihanwen99/VLDB26-QDBO",
+      "claim": "论文报告 JOB 上 113 条里 62 条执行变好，CEB 执行时间最高约 49.36 倍。那是 D-Wave 采样的论文数字，不是本记录。",
+      "scope": "文献"
+    },
+    {
+      "id": "milp",
+      "year": "2025",
+      "title": "Hybrid Mixed Integer Linear Programming for Large-Scale Join Order Optimisation",
+      "authors": "Schönberger、Trummer、Mauerer",
+      "venue": "VLDB",
+      "href": "https://arxiv.org/abs/2510.20308",
+      "claim": "经典混合整数规划已经报到大约 100 张表。QAIA 若要比较，得同时超过这类求解器，并且计划在库里确实更快。",
+      "scope": "文献"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "JOB",
+      "title": "Join Order Benchmark",
+      "count": "113 条",
+      "source": "Leis 等，PVLDB 2015",
+      "body": "2013 年 IMDb，21 张表。查询来自 QDBO 工件里的 join-ordering/JOB，每条带基数和选择率。"
+    },
+    {
+      "id": "CEB",
+      "title": "Cardinality Estimation Benchmark",
+      "count": "80 条",
+      "source": "QDBO 工件中的 CEB 子集",
+      "body": "同一份 IMDb 上更偏基数估计的查询。可比较的是 79 条，q50 的默认计划超时，不进入总时间。"
+    },
+    {
+      "id": "IMDB",
+      "title": "IMDb 2013",
+      "count": "约 3.7 GB CSV",
+      "source": "event.cwi.nl/da/job/imdb.tgz",
+      "body": "只用于查询优化器的科研复现。原始表不进页面，进镜像里的 imdb 库。"
+    }
+  ]
+}

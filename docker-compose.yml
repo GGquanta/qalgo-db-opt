@@ -1,0 +1,44 @@
+services:
+  db:
+    image: qalgo-db-opt:local
+    build: .
+    command: postgres
+    ports:
+      - "5433:5432"
+    shm_size: 256mb
+    environment:
+      PGHOST: 127.0.0.1
+      PGPORT: "5432"
+      PGUSER: postgres
+
+  cockpit:
+    image: qalgo-db-opt:local
+    command: cockpit
+    ports:
+      - "8080:8080"
+    environment:
+      COCKPIT_ROOT: /opt/qalgo/cockpit
+      LIVE_DIR: /var/qalgo/live
+      PORT: "8080"
+    volumes:
+      - live:/var/qalgo/live
+    depends_on:
+      - db
+
+  lab:
+    image: qalgo-db-opt:local
+    profiles: [manual]
+    environment:
+      PGHOST: db
+      PGPORT: "5432"
+      PGUSER: postgres
+      WORKLOAD_ROOT: /opt/qalgo/third_party/VLDB26-QDBO/workloads/join_ordering
+      LIVE_DIR: /var/qalgo/live
+      COCKPIT_DATA: /opt/qalgo/cockpit/data
+    volumes:
+      - live:/var/qalgo/live
+    depends_on:
+      - db
+
+volumes:
+  live:
