@@ -2430,6 +2430,28 @@
     "speedup": 19.132,
     "order": "t1,t0,t2,t3,t4,t5"
   },
+  "gates": {
+    "JOB": {
+      "missing": 0,
+      "short": 11,
+      "hint": 0,
+      "signature": 1,
+      "goo": 0,
+      "slow": 25,
+      "passed": 76,
+      "total": 113
+    },
+    "CEB": {
+      "missing": 1,
+      "short": 0,
+      "hint": 47,
+      "signature": 0,
+      "goo": 1,
+      "slow": 0,
+      "passed": 31,
+      "total": 80
+    }
+  },
   "literature": [
     {
       "id": "zeng-qaia",

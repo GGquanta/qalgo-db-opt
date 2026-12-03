@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from pathlib import Path
 from statistics import median
 
@@ -267,6 +268,26 @@ def literature() -> list[dict]:
     ]
 
 
+def participation_gates(reports: Path = REPORTS) -> dict | None:
+    lab = Path(__file__).resolve().parent
+    if str(lab) not in sys.path:
+        sys.path.insert(0, str(lab))
+    import catalog
+
+    try:
+        root = catalog.workload_root()
+    except FileNotFoundError:
+        return None
+    job_methods = catalog.latest_methods(reports / "job_participation_exec.jsonl")
+    ceb_methods = catalog.latest_methods(reports / "ceb_participation_exec.jsonl")
+    job_ids = [path.name for path in catalog.list_query_dirs(root / "JOB")]
+    ceb_ids = [path.name for path in catalog.list_query_dirs(root / "CEB")]
+    return {
+        "JOB": catalog.gate_counts(job_methods, job_ids),
+        "CEB": catalog.gate_counts(ceb_methods, ceb_ids),
+    }
+
+
 def build_snapshot(reports: Path = REPORTS) -> dict:
     job = route_workload(load_jsonl(reports / "job_participation_exec.jsonl"), catalog_size=113, name="JOB")
     ceb = route_workload(load_jsonl(reports / "ceb_participation_exec.jsonl"), catalog_size=80, name="CEB")
@@ -363,6 +384,7 @@ def build_snapshot(reports: Path = REPORTS) -> dict:
             "speedup": float(simcim["speedup_vs_sqlite"]),
             "order": simcim["order"],
         },
+        "gates": participation_gates(reports),
         "literature": literature(),
         "datasets": [
             {
@@ -414,6 +436,15 @@ def assert_frozen(snapshot: dict) -> None:
         (snapshot["index"]["status"] == "no_extra_effect", "索引选择"),
         (snapshot["sqlite"]["qaia_ms"] == 9.30, "SQLite 执行"),
     ]
+    gates = snapshot.get("gates") or {}
+    for name, passed, total in (("JOB", 76, 113), ("CEB", 31, 80)):
+        block = gates.get(name)
+        if not block:
+            checks.append((False, f"{name} 分闸"))
+            continue
+        pieces = [block[key] for key in ("missing", "short", "hint", "signature", "goo", "slow", "passed")]
+        checks.append((sum(pieces) == block["total"] == total, f"{name} 分闸之和"))
+        checks.append((block["passed"] == passed, f"{name} 通过闸"))
     failed = [name for ok, name in checks if not ok]
     if failed:
         raise SystemExit("冻结数字对不上：" + "、".join(failed))
@@ -429,6 +460,12 @@ def main() -> int:
     assert_frozen(snapshot)
     out = Path(os.environ.get("COCKPIT_DATA", str(Path(__file__).resolve().parents[1] / "cockpit" / "public" / "data"))) / "snapshot.json"
     write_snapshot(snapshot, out)
+    lab = Path(__file__).resolve().parent
+    if str(lab) not in sys.path:
+        sys.path.insert(0, str(lab))
+    import catalog
+
+    catalog.write_catalog()
     job = snapshot["job"]
     ceb = snapshot["ceb"]
     print(

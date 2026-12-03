@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
 import { Cpu, Database, Diagram, Filter, Layer, Server } from "reicon-react";
+import { SequencePlayer } from "./stage/JoinTree";
 import { bucketName, duration, methodName, times } from "./format";
 import type { LiveRun, QueryRow, Snapshot, Workload } from "./types";
 
@@ -30,13 +31,21 @@ function Stack({ workload }: { workload: Workload }) {
   );
 }
 
-export function Overview({ snapshot, live }: { snapshot: Snapshot; live: LiveRun | null }) {
+export function Overview({
+  snapshot,
+  live,
+  onOpen,
+}: {
+  snapshot: Snapshot;
+  live: LiveRun | null;
+  onOpen: (hash: string) => void;
+}) {
   const job = snapshot.job;
   const ceb = snapshot.ceb;
   return (
     <div className="grid">
       <section className="grid metrics">
-        <article className="plate">
+        <button className="plate" type="button" onClick={() => onOpen("stats/JOB")}>
           <div className="kicker">JOB · 总时间</div>
           <div className="figure">
             {times(job.speedup)}
@@ -46,8 +55,8 @@ export function Overview({ snapshot, live }: { snapshot: Snapshot; live: LiveRun
             {duration(job.default_ms)} → {duration(job.routed_ms)}，少 {duration(job.saved_ms)}。
             {job.counts.participating}/{job.catalog_size} 条参与。
           </p>
-        </article>
-        <article className="plate">
+        </button>
+        <button className="plate" type="button" onClick={() => onOpen("stats/CEB")}>
           <div className="kicker">CEB · 总时间</div>
           <div className="figure">
             {times(ceb.speedup)}
@@ -56,23 +65,23 @@ export function Overview({ snapshot, live }: { snapshot: Snapshot; live: LiveRun
           <p className="caption">
             可比较 {ceb.measured} 条。去掉 q80 后是 {times(snapshot.ceb_without_q80)}×。
           </p>
-        </article>
-        <article className="plate">
+        </button>
+        <button className="plate" type="button" onClick={() => onOpen("result")}>
           <div className="kicker">中位数</div>
           <div className="figure">
             {times(job.median_speedup)}
             <small>×</small>
           </div>
           <p className="caption">JOB 与 CEB 的单条速度比中位数都停在 1。总时间比不是每条查询的中位数。</p>
-        </article>
-        <article className="plate">
+        </button>
+        <button className="plate" type="button" onClick={() => onOpen("query/JOB/q7")}>
           <div className="kicker">冻结六条</div>
           <div className="figure">
             {times(snapshot.frozen_six_median, 3)}
             <small>×</small>
           </div>
           <p className="caption">{snapshot.frozen_six_note}</p>
-        </article>
+        </button>
       </section>
       <section className="grid split">
         <article className="plate">
@@ -100,7 +109,7 @@ export function Overview({ snapshot, live }: { snapshot: Snapshot; live: LiveRun
             </thead>
             <tbody>
               {snapshot.frozen_six.map((row) => (
-                <tr key={row.query}>
+                <tr key={row.query} onClick={() => onOpen(`query/JOB/${row.query}`)}>
                   <td>{row.query}</td>
                   <td>{row.label === "goo" ? "贪心" : "QAIA"}</td>
                   <td>{methodName(row.method)}</td>
@@ -292,7 +301,13 @@ export function Paths({ snapshot }: { snapshot: Snapshot }) {
 
 type SortKey = "query" | "n" | "default_ms" | "routed_ms" | "speedup";
 
-export function Results({ snapshot }: { snapshot: Snapshot }) {
+export function Results({
+  snapshot,
+  onOpen,
+}: {
+  snapshot: Snapshot;
+  onOpen: (benchmark: "JOB" | "CEB", id: string) => void;
+}) {
   const [which, setWhich] = useState<"JOB" | "CEB">("JOB");
   const [only, setOnly] = useState<"all" | "participating">("all");
   const [filter, setFilter] = useState<"all" | QueryRow["bucket"]>("all");
@@ -425,7 +440,7 @@ export function Results({ snapshot }: { snapshot: Snapshot }) {
             </thead>
             <tbody>
               {rows.map((row) => (
-                <tr key={row.query} className={row.bucket}>
+                <tr key={row.query} className={row.bucket} onClick={() => onOpen(which, row.query)}>
                   <td>{row.query}</td>
                   <td>{row.n ?? "—"}</td>
                   <td>{duration(row.default_ms)}</td>
@@ -506,6 +521,11 @@ export function Boundary({ snapshot }: { snapshot: Snapshot }) {
               <span>动态规划</span>
             </div>
           </div>
+          <div className="pair">
+            {index.indexes.map((name) => (
+              <span key={name}>{name}</span>
+            ))}
+          </div>
           <p className="caption">
             {index.same_indexes ? "QAIA 与贪心选出同一对索引。" : "索引集合不同。"}
             相对动态规划快 {(index.gap_s * 1000).toFixed(3)} 毫秒，求解 {(index.solver_s * 1000).toFixed(1)} 毫秒。没有额外效果。
@@ -530,6 +550,7 @@ export function Boundary({ snapshot }: { snapshot: Snapshot }) {
           <p className="caption">
             执行 {times(sqlite.speedup)}×，顺序 {sqlite.order}。求解 {duration(sqlite.solver_ms)}，端到端并不更快。
           </p>
+          <SequencePlayer names={sqlite.order.split(",")} />
         </article>
       </section>
     </div>
