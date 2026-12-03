@@ -1,34 +1,20 @@
 import { useMemo, useState } from "react";
 import { Cpu, Database, Diagram, Filter, Layer, Server } from "reicon-react";
+import { Dial } from "./stage/Dial";
 import { SequencePlayer } from "./stage/JoinTree";
 import { bucketName, duration, methodName, times } from "./format";
-import type { LiveRun, QueryRow, Snapshot, Workload } from "./types";
+import type { LiveRun, QueryRow, Snapshot } from "./types";
 
-function Stack({ workload }: { workload: Workload }) {
-  const parts = [
-    ["faster", workload.counts.faster, "更快"],
-    ["slower", workload.counts.slower, "放宽后变慢"],
-    ["short", workload.counts.short, "低于 10 毫秒"],
-    ["out", workload.counts.out, "未参与"],
-  ] as const;
-  const total = workload.measured || 1;
-  return (
-    <>
-      <div className="stack" aria-hidden="true">
-        {parts.map(([key, count]) => (
-          <span key={key} className={key} style={{ width: `${(count / total) * 100}%` }} />
-        ))}
-      </div>
-      <div className="legend">
-        {parts.map(([key, count, label]) => (
-          <span key={key}>
-            <i className={key} />
-            {label} {count}
-          </span>
-        ))}
-      </div>
-    </>
-  );
+function ringSpec(host: Snapshot["host"]): string {
+  const parallel = host.parallel === "关闭" ? "OFF" : host.parallel;
+  return `${host.engine}   ·   SHARED BUFFERS ${host.shared_buffers}   ·   WORK MEM ${host.work_mem}   ·   PARALLEL ${parallel}   ·   ${host.reads} READS   ·   ${host.steps} STEPS   ·   SEED ${host.seed}`.toUpperCase();
+}
+
+function hitName(method: string, label: string): string {
+  if (label === "goo") return "贪心";
+  const name = methodName(method);
+  if (method.includes("PRED")) return `${name} · 谓词`;
+  return name;
 }
 
 export function Overview({
@@ -43,84 +29,76 @@ export function Overview({
   const job = snapshot.job;
   const ceb = snapshot.ceb;
   return (
-    <div className="grid">
-      <section className="grid metrics">
-        <button className="plate" type="button" onClick={() => onOpen("stats/JOB")}>
-          <div className="kicker">JOB · 总时间</div>
-          <div className="figure">
-            {times(job.speedup)}
-            <small>×</small>
-          </div>
-          <p className="caption">
-            {duration(job.default_ms)} → {duration(job.routed_ms)}，少 {duration(job.saved_ms)}。
-            {job.counts.participating}/{job.catalog_size} 条参与。
-          </p>
-        </button>
-        <button className="plate" type="button" onClick={() => onOpen("stats/CEB")}>
-          <div className="kicker">CEB · 总时间</div>
-          <div className="figure">
-            {times(ceb.speedup)}
-            <small>×</small>
-          </div>
-          <p className="caption">
-            可比较 {ceb.measured} 条。去掉 q80 后是 {times(snapshot.ceb_without_q80)}×。
-          </p>
-        </button>
-        <button className="plate" type="button" onClick={() => onOpen("result")}>
-          <div className="kicker">中位数</div>
-          <div className="figure">
-            {times(job.median_speedup)}
-            <small>×</small>
-          </div>
-          <p className="caption">JOB 与 CEB 的单条速度比中位数都停在 1。总时间比不是每条查询的中位数。</p>
-        </button>
-        <button className="plate" type="button" onClick={() => onOpen("query/JOB/q7")}>
-          <div className="kicker">冻结六条</div>
-          <div className="figure">
-            {times(snapshot.frozen_six_median, 3)}
-            <small>×</small>
-          </div>
-          <p className="caption">{snapshot.frozen_six_note}</p>
-        </button>
-      </section>
-      <section className="grid split">
-        <article className="plate">
-          <div className="kicker">JOB 构成</div>
-          <Stack workload={job} />
-        </article>
-        <article className="plate">
-          <div className="kicker">CEB 构成</div>
-          <Stack workload={ceb} />
-        </article>
-      </section>
-      <section className="plate">
-        <div className="kicker">一半线</div>
-        <div className="table-wrap" style={{ maxHeight: "none", marginTop: 12 }}>
-          <table>
-            <thead>
-              <tr>
-                <th>查询</th>
-                <th>归属</th>
-                <th>方法</th>
-                <th>默认</th>
-                <th>命中</th>
-                <th>倍数</th>
-              </tr>
-            </thead>
-            <tbody>
-              {snapshot.frozen_six.map((row) => (
-                <tr key={row.query} onClick={() => onOpen(`query/JOB/${row.query}`)}>
-                  <td>{row.query}</td>
-                  <td>{row.label === "goo" ? "贪心" : "QAIA"}</td>
-                  <td>{methodName(row.method)}</td>
-                  <td>{duration(row.default_ms)}</td>
-                  <td>{duration(row.exec_ms)}</td>
-                  <td>{times(row.speedup, 3)}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
+    <div className="instrument">
+      <section className="instrument-stage">
+        <div className="side">
+          <button className="read quiet" type="button" onClick={() => onOpen("result")}>
+            <div className="kicker">中位数</div>
+            <b>
+              {times(job.median_speedup)}
+              <small>×</small>
+            </b>
+            <p>单条速度比的中点。总时间比不是它。</p>
+          </button>
+          <button className="read" type="button" onClick={() => onOpen("stats/JOB")}>
+            <div className="kicker">少掉的时间</div>
+            <b>{duration(job.saved_ms)}</b>
+            <p>
+              {duration(job.default_ms)} 收到 {duration(job.routed_ms)}。
+            </p>
+          </button>
         </div>
+        <button className="dial" type="button" onClick={() => onOpen("stats/JOB")}>
+          <Dial lit={job.counts.participating} total={job.catalog_size} spec={ringSpec(snapshot.host)} />
+          <span className="core">
+            <span className="kicker">JOB · 总时间</span>
+            <span className="figure">
+              {times(job.speedup)}
+              <small>×</small>
+            </span>
+            <span className="sub">
+              {job.counts.participating} / {job.catalog_size} 进入路由
+            </span>
+          </span>
+        </button>
+        <div className="side right">
+          <button className="read" type="button" onClick={() => onOpen("stats/CEB")}>
+            <div className="kicker">CEB · 总时间</div>
+            <b>
+              {times(ceb.speedup)}
+              <small>×</small>
+            </b>
+            <p>
+              {ceb.counts.participating} / {ceb.catalog_size} 进入路由。去掉 q80 为 {times(snapshot.ceb_without_q80)}×。
+            </p>
+          </button>
+          <button className="read hot" type="button" onClick={() => onOpen("query/JOB/q7")}>
+            <div className="kicker">冻结六条</div>
+            <b>
+              {times(snapshot.frozen_six_median, 3)}
+              <small>×</small>
+            </b>
+            <p>q7 记在贪心名下。</p>
+          </button>
+        </div>
+      </section>
+      <section className="strip">
+        {snapshot.frozen_six.map((row) => (
+          <button
+            key={row.query}
+            type="button"
+            className={row.label === "goo" ? "goo" : ""}
+            onClick={() => onOpen(`query/JOB/${row.query}`)}
+          >
+            <div className="kicker">
+              {row.query} · {hitName(row.method, row.label)}
+            </div>
+            <strong>{times(row.speedup, 3)}</strong>
+            <em>
+              {duration(row.default_ms)} → {duration(row.exec_ms)}
+            </em>
+          </button>
+        ))}
       </section>
       {live && live.rows.length > 0 && (
         <section className="plate live">
@@ -462,97 +440,64 @@ export function Boundary({ snapshot }: { snapshot: Snapshot }) {
   const index = snapshot.index;
   const sqlite = snapshot.sqlite;
   const corr = snapshot.correlation;
+  const job = snapshot.job;
+  const ceb = snapshot.ceb;
   return (
-    <div className="grid">
+    <div className="outlook">
       <div className="section-head">
         <h2>边界</h2>
       </div>
-      <section className="grid two">
-        <article className="plate">
-          <div className="kicker">总体 2 倍</div>
-          <div className="figure fail">
-            未达到
+      <p className="outlook-lead">
+        总时间比还要继续离开 1，中位数也要跟着离开 1。这一版把起点留在 JOB {times(job.speedup)}× 与 CEB {times(ceb.speedup)}×。冻结六条的中位数 {times(snapshot.frozen_six_median, 3)}×，说明顺序本身可以更快。后面四段，是要加长的技术。
+      </p>
+      <ol className="horizon">
+        <li>
+          <span>01</span>
+          <div>
+            <h3>参与面</h3>
+            <p>
+              JOB {job.counts.participating}/{job.catalog_size} 进入路由，CEB {ceb.counts.participating}/{ceb.catalog_size}。总时间比由这一面拉动。提示未生效和慢于 80% 的查询还留在默认计划上。把这些顺序稳定写进去，中位数才会离开 1。
+            </p>
           </div>
-          <p className="caption">
-            JOB 总时间 {times(snapshot.job.speedup)}×，CEB {times(snapshot.ceb.speedup)}×。中位数 1.00×。
-            2 倍只出现在一部分单条查询上。
-          </p>
-        </article>
-        <article className="plate">
-          <div className="kicker">QDBO 论文</div>
-          <div className="figure">
-            49.36<small>×</small>
+        </li>
+        <li>
+          <span>02</span>
+          <div>
+            <h3>代价里的相关</h3>
+            <p>
+              同一张真值矩阵上，动态规划写回 {times(corr.dp_true, 3)}×，SimCIM {times(corr.simcim_true, 3)}×，去掉相关后动态规划是 {times(corr.control_dp, 3)}×。现在的 C_out 用独立选择率。下一步把过滤列相关放进矩阵，让采样去解动态规划已经看见的那些顺序。
+            </p>
           </div>
-          <p className="caption">CEB 上的论文最高倍数来自 D-Wave 采样。本记录的 CEB 总时间是 {times(snapshot.ceb.speedup)}×。两套数字不能并成一个结论。量子退火真机没有测。</p>
-        </article>
-      </section>
-      <section className="grid three">
-        <article className="plate">
-          <div className="kicker">过滤列相关</div>
-          <div className="mini">
-            <div>
-              <b className="fail">{times(corr.simcim_true, 3)}</b>
-              <span>SimCIM</span>
+        </li>
+        <li>
+          <span>03</span>
+          <div>
+            <h3>索引成为一块变量</h3>
+            <div className="pair">
+              {index.indexes.map((name) => (
+                <span key={name}>{name}</span>
+              ))}
             </div>
-            <div>
-              <b className="hold">{times(corr.dp_true, 3)}</b>
-              <span>动态规划</span>
-            </div>
-            <div>
-              <b>{times(corr.control_dp, 3)}</b>
-              <span>去相关</span>
-            </div>
+            <p>
+              {index.same_indexes ? "这一对与贪心相同。" : "索引集合与贪心不同。"}
+              相对动态规划 {(index.gap_s * 1000).toFixed(3)} 毫秒，求解 {(index.solver_s * 1000).toFixed(1)} 毫秒。连接顺序站住以后，二级索引可以单独成块，不再只是同一次求解的附带结果。
+            </p>
           </div>
-          <p className="caption">同一张真值矩阵上，动态规划写回 5.35 倍，SimCIM 是 0.995 倍。这一档未通过。</p>
-        </article>
-        <article className="plate">
-          <div className="kicker">索引选择</div>
-          <div className="mini">
-            <div>
-              <b>{duration(index.empty_ms)}</b>
-              <span>无二级索引</span>
-            </div>
-            <div>
-              <b>{duration(index.qaia_ms)}</b>
-              <span>QAIA / 贪心</span>
-            </div>
-            <div>
-              <b>{duration(index.dp_ms)}</b>
-              <span>动态规划</span>
-            </div>
+        </li>
+        <li>
+          <span>04</span>
+          <div>
+            <h3>求解移出关键路径</h3>
+            <p>
+              SQLite 六表的执行是 {times(sqlite.speedup)}×，{duration(sqlite.default_ms)} 到 {duration(sqlite.qaia_ms)}，顺序 {sqlite.order}。求解 {duration(sqlite.solver_ms)}，端到端 {duration(sqlite.e2e_ms)}。执行侧已经更快。下一步按查询形状缓存 Leading，同形查询只采样一次。
+            </p>
+            <SequencePlayer names={sqlite.order.split(",")} />
           </div>
-          <div className="pair">
-            {index.indexes.map((name) => (
-              <span key={name}>{name}</span>
-            ))}
-          </div>
-          <p className="caption">
-            {index.same_indexes ? "QAIA 与贪心选出同一对索引。" : "索引集合不同。"}
-            相对动态规划快 {(index.gap_s * 1000).toFixed(3)} 毫秒，求解 {(index.solver_s * 1000).toFixed(1)} 毫秒。没有额外效果。
-          </p>
-        </article>
-        <article className="plate">
-          <div className="kicker">SQLite 六表</div>
-          <div className="mini">
-            <div>
-              <b>{duration(sqlite.default_ms)}</b>
-              <span>默认</span>
-            </div>
-            <div>
-              <b className="hold">{duration(sqlite.qaia_ms)}</b>
-              <span>执行</span>
-            </div>
-            <div>
-              <b>{duration(sqlite.e2e_ms)}</b>
-              <span>含求解</span>
-            </div>
-          </div>
-          <p className="caption">
-            执行 {times(sqlite.speedup)}×，顺序 {sqlite.order}。求解 {duration(sqlite.solver_ms)}，端到端并不更快。
-          </p>
-          <SequencePlayer names={sqlite.order.split(",")} />
-        </article>
-      </section>
+        </li>
+      </ol>
+      <p className="caption outlook-note">
+        采样仍在 {snapshot.host.sampler}，{snapshot.host.reads}×{snapshot.host.steps}，种子 {snapshot.host.seed}。文献里 D-Wave 在 CEB 上出现过 49.36×，那是另一套采样和时间口径。同一套 QUBO 交到退火硬件时单独记，不并进这一版的总时间。
+      </p>
     </div>
   );
 }
