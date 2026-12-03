@@ -29,7 +29,10 @@ export function Stats({
   return (
     <div className="grid">
       <div className="section-head">
-        <h2>统计</h2>
+        <div>
+          <h2>统计</h2>
+          <p className="rule-line">{snapshot.rule}</p>
+        </div>
         <div className="toggles">
           <button type="button" aria-pressed={benchmark === "JOB"} onClick={() => onBenchmark("JOB")}>
             JOB
@@ -42,11 +45,13 @@ export function Stats({
       <section className="grid two">
         <article className="plate">
           <div className="kicker">总时间比</div>
-          <p className="formula">
-            <span>{duration(defaultMs)}</span>
-            <i>/</i>
-            <span>{duration(routedMs)}</span>
-            <i>=</i>
+          <p className="fraction">
+            <span className="frac">
+              <span>{duration(defaultMs)}</span>
+              <i />
+              <span>{duration(routedMs)}</span>
+            </span>
+            <span className="eq">=</span>
             <b>{times(ratio)}</b>
           </p>
           <p className="caption">
@@ -104,12 +109,15 @@ export function Stats({
 
 function Funnel({ gates, max }: { gates: GateCounts; max: number }) {
   return (
-    <div className="bars funnel" style={{ marginTop: 16 }}>
+    <div className="bars funnel">
       {ORDER.map((key) => (
         <div className="bar-row" key={key}>
           <span>{GATE_LABEL[key]}</span>
           <div className="track">
-            <i className={key === "slow" || key === "hint" ? "slow" : ""} style={{ width: `${(gates[key] / max) * 100}%` }} />
+            <i
+              className={key === "slow" || key === "hint" ? "slow" : key === "short" ? "quiet" : ""}
+              style={{ width: `${(gates[key] / max) * 100}%` }}
+            />
           </div>
           <span className="num">{gates[key]}</span>
         </div>

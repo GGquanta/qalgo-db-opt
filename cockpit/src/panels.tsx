@@ -1,13 +1,61 @@
-import { useMemo, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Cpu, Database, Diagram, Filter, Layer, Server } from "reicon-react";
-import { Dial } from "./stage/Dial";
+import { Proportion } from "./marks";
+import { Dial, dialQueries, dialShouldDraw } from "./stage/Dial";
 import { SequencePlayer } from "./stage/JoinTree";
 import { bucketName, duration, methodName, times } from "./format";
 import type { LiveRun, QueryRow, Snapshot } from "./types";
 
 function ringSpec(host: Snapshot["host"]): string {
   const parallel = host.parallel === "关闭" ? "OFF" : host.parallel;
-  return `${host.engine}   ·   SHARED BUFFERS ${host.shared_buffers}   ·   WORK MEM ${host.work_mem}   ·   PARALLEL ${parallel}   ·   ${host.reads} READS   ·   ${host.steps} STEPS   ·   SEED ${host.seed}`.toUpperCase();
+  return `${host.engine}   ·   shared buffers ${host.shared_buffers}   ·   work mem ${host.work_mem}   ·   parallel ${parallel}   ·   ${host.reads} reads   ·   ${host.steps} steps   ·   seed ${host.seed}`;
+}
+
+function useLeaders(ref: { current: HTMLElement | null }) {
+  const [leaders, setLeaders] = useState<{ w: number; h: number; paths: string[] } | null>(null);
+  useLayoutEffect(() => {
+    const root = ref.current;
+    if (!root) return;
+    const draw = () => {
+      const box = root.getBoundingClientRect();
+      if (box.width < 8 || window.innerWidth < 1024) {
+        setLeaders(null);
+        return;
+      }
+      const dial = root.querySelector(".dial");
+      if (!dial) return;
+      const bounds = dial.getBoundingClientRect();
+      const cx = bounds.left + bounds.width / 2 - box.left;
+      const cy = bounds.top + bounds.height / 2 - box.top;
+      const radius = (bounds.width * 268) / 560;
+      const paths: string[] = [];
+      root.querySelectorAll(".read-anchor").forEach((node) => {
+        const num = node.querySelector("b");
+        if (!num) return;
+        const nb = num.getBoundingClientRect();
+        const right = Boolean(node.closest(".side.right"));
+        const y = nb.bottom - box.top;
+        const x = (right ? nb.left : nb.right) - box.left;
+        const xh = x + (right ? -16 : 16);
+        const rimX = cx + (right ? radius : -radius);
+        paths.push(`M ${x.toFixed(1)} ${y.toFixed(1)} H ${xh.toFixed(1)} L ${rimX.toFixed(1)} ${cy.toFixed(1)}`);
+      });
+      setLeaders({ w: box.width, h: box.height, paths });
+    };
+    draw();
+    const observer = new ResizeObserver(draw);
+    observer.observe(root);
+    window.addEventListener("resize", draw);
+    root.addEventListener("animationend", draw);
+    const fonts = document.fonts?.ready?.then(draw);
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("resize", draw);
+      root.removeEventListener("animationend", draw);
+      void fonts;
+    };
+  }, [ref]);
+  return leaders;
 }
 
 function hitName(method: string, label: string): string {
@@ -28,28 +76,52 @@ export function Overview({
 }) {
   const job = snapshot.job;
   const ceb = snapshot.ceb;
+  const stageRef = useRef<HTMLElement>(null);
+  const [draw] = useState(dialShouldDraw);
+  const [enter] = useState(() => sessionStorage.getItem("qaia-dial-drawn") !== "1");
+  useEffect(() => {
+    if (!draw && enter) sessionStorage.setItem("qaia-dial-drawn", "1");
+  }, [draw, enter]);
+  const leaders = useLeaders(stageRef);
+  const queries = dialQueries(job.queries);
   return (
-    <div className="instrument">
-      <section className="instrument-stage">
+    <div className={enter ? "instrument enter" : "instrument"}>
+      <p className="rule-line">{snapshot.rule}</p>
+      <section className="instrument-stage" ref={stageRef}>
+        <i className="reg tl" />
+        <i className="reg tr" />
+        <i className="reg bl" />
+        <i className="reg br" />
+        {leaders && (
+          <svg className="leaders" viewBox={`0 0 ${leaders.w} ${leaders.h}`} preserveAspectRatio="none">
+            {leaders.paths.map((path) => (
+              <path key={path} d={path} fill="none" stroke="currentColor" strokeWidth="1" />
+            ))}
+          </svg>
+        )}
         <div className="side">
-          <button className="read quiet" type="button" onClick={() => onOpen("result")}>
-            <div className="kicker">中位数</div>
-            <b>
-              {times(job.median_speedup)}
-              <small>×</small>
-            </b>
-            <p>单条速度比的中点。总时间比不是它。</p>
-          </button>
-          <button className="read" type="button" onClick={() => onOpen("stats/JOB")}>
-            <div className="kicker">少掉的时间</div>
-            <b>{duration(job.saved_ms)}</b>
-            <p>
+          <div className="read-anchor high">
+            <button className="read" type="button" onClick={() => onOpen("result")}>
+              <span className="kicker">中位数</span>
+              <b>
+                {times(job.median_speedup)}
+                <small>×</small>
+              </b>
+            </button>
+            <p className="caption">单条速度比的中点。总时间比不是它。</p>
+          </div>
+          <div className="read-anchor low">
+            <button className="read" type="button" onClick={() => onOpen("stats/JOB")}>
+              <span className="kicker">少掉的时间</span>
+              <b>{duration(job.saved_ms)}</b>
+            </button>
+            <p className="caption">
               {duration(job.default_ms)} 收到 {duration(job.routed_ms)}。
             </p>
-          </button>
+          </div>
         </div>
-        <button className="dial" type="button" onClick={() => onOpen("stats/JOB")}>
-          <Dial lit={job.counts.participating} total={job.catalog_size} spec={ringSpec(snapshot.host)} />
+        <div className="dial-slot">
+          <Dial queries={queries} spec={ringSpec(snapshot.host)} draw={draw} onOpen={(id) => onOpen(`query/JOB/${id}`)} />
           <span className="core">
             <span className="kicker">JOB · 总时间</span>
             <span className="figure">
@@ -60,26 +132,30 @@ export function Overview({
               {job.counts.participating} / {job.catalog_size} 进入路由
             </span>
           </span>
-        </button>
+        </div>
         <div className="side right">
-          <button className="read" type="button" onClick={() => onOpen("stats/CEB")}>
-            <div className="kicker">CEB · 总时间</div>
-            <b>
-              {times(ceb.speedup)}
-              <small>×</small>
-            </b>
-            <p>
+          <div className="read-anchor high">
+            <button className="read" type="button" onClick={() => onOpen("stats/CEB")}>
+              <span className="kicker">CEB · 总时间</span>
+              <b>
+                {times(ceb.speedup)}
+                <small>×</small>
+              </b>
+            </button>
+            <p className="caption">
               {ceb.counts.participating} / {ceb.catalog_size} 进入路由。去掉 q80 为 {times(snapshot.ceb_without_q80)}×。
             </p>
-          </button>
-          <button className="read hot" type="button" onClick={() => onOpen("query/JOB/q7")}>
-            <div className="kicker">冻结六条</div>
-            <b>
-              {times(snapshot.frozen_six_median, 3)}
-              <small>×</small>
-            </b>
-            <p>q7 记在贪心名下。</p>
-          </button>
+          </div>
+          <div className="read-anchor low">
+            <button className="read" type="button" onClick={() => onOpen("query/JOB/q7")}>
+              <span className="kicker">冻结六条</span>
+              <b>
+                {times(snapshot.frozen_six_median, 3)}
+                <small>×</small>
+              </b>
+            </button>
+            <p className="caption">q7 记在贪心名下。</p>
+          </div>
         </div>
       </section>
       <section className="strip">
@@ -97,6 +173,7 @@ export function Overview({
             <em>
               {duration(row.default_ms)} → {duration(row.exec_ms)}
             </em>
+            <Proportion ratio={row.default_ms > 0 ? row.exec_ms / row.default_ms : 0} />
           </button>
         ))}
       </section>
@@ -139,7 +216,10 @@ export function Literature({ snapshot }: { snapshot: Snapshot }) {
   return (
     <div>
       <div className="section-head">
-        <h2>文献</h2>
+        <div>
+          <h2>文献</h2>
+          <p className="rule-line">{snapshot.rule}</p>
+        </div>
       </div>
       <div className="papers">
         {snapshot.literature.map((paper) => (
@@ -231,7 +311,10 @@ export function Paths({ snapshot }: { snapshot: Snapshot }) {
   return (
     <div>
       <div className="section-head">
-        <h2>路径</h2>
+        <div>
+          <h2>路径</h2>
+          <p className="rule-line">{snapshot.rule}</p>
+        </div>
       </div>
       <div className="paths">
         {snapshot.pathways.map((path) => (
@@ -279,6 +362,25 @@ export function Paths({ snapshot }: { snapshot: Snapshot }) {
 
 type SortKey = "query" | "n" | "default_ms" | "routed_ms" | "speedup";
 
+function SortButton({
+  label,
+  active,
+  dir,
+  onClick,
+}: {
+  label: string;
+  active: boolean;
+  dir: 1 | -1;
+  onClick: () => void;
+}) {
+  return (
+    <button type="button" onClick={onClick}>
+      {label}
+      {active && <i className={dir > 0 ? "up" : "down"} />}
+    </button>
+  );
+}
+
 export function Results({
   snapshot,
   onOpen,
@@ -290,10 +392,10 @@ export function Results({
   const [only, setOnly] = useState<"all" | "participating">("all");
   const [filter, setFilter] = useState<"all" | QueryRow["bucket"]>("all");
   const [sort, setSort] = useState<{ key: SortKey; dir: 1 | -1 }>({ key: "speedup", dir: -1 });
+  const [binFocus, setBinFocus] = useState<string | null>(null);
   const workload = which === "JOB" ? snapshot.job : snapshot.ceb;
   const bins = only === "all" ? workload.bins_all : workload.bins_participating;
   const maxBin = Math.max(...bins.map((bin) => bin.count), 1);
-  const maxSaved = Math.max(...workload.waterfall.map((item) => Math.abs(item.saved_ms)), 1);
   const rows = useMemo(() => {
     const visible = workload.queries.filter((row) => filter === "all" || row.bucket === filter);
     const sorted = [...visible].sort((a, b) => {
@@ -313,7 +415,10 @@ export function Results({
   return (
     <div className="grid">
       <div className="section-head">
-        <h2>结果</h2>
+        <div>
+          <h2>结果</h2>
+          <p className="rule-line">{snapshot.rule}</p>
+        </div>
         <div className="toggles">
           <button type="button" aria-pressed={which === "JOB"} onClick={() => setWhich("JOB")}>
             JOB
@@ -337,15 +442,21 @@ export function Results({
               参与
             </button>
           </div>
-          <div className="bars" style={{ marginTop: 16 }}>
+          <div className="hist" style={{ marginTop: 16 }}>
             {bins.map((bin) => (
-              <div className="bar-row" key={bin.label}>
-                <span>{bin.label}</span>
-                <div className="track">
-                  <i style={{ width: `${(bin.count / maxBin) * 100}%` }} />
-                </div>
+              <button
+                key={bin.label}
+                type="button"
+                className="hist-col"
+                aria-pressed={binFocus === bin.label}
+                onClick={() => setBinFocus((current) => (current === bin.label ? null : bin.label))}
+              >
+                <span className="hist-plot">
+                  <i style={{ height: `${Math.max(2, (bin.count / maxBin) * 96)}px` }} />
+                </span>
+                <span className="hist-label">{bin.label}</span>
                 <span className="num">{bin.count}</span>
-              </div>
+              </button>
             ))}
           </div>
         </article>
@@ -355,9 +466,7 @@ export function Results({
             {workload.waterfall.map((item) => (
               <div className="bar-row" key={item.query}>
                 <span>{item.query}</span>
-                <div className="track">
-                  <i style={{ width: `${(Math.max(item.saved_ms, 0) / maxSaved) * 100}%` }} />
-                </div>
+                <Proportion ratio={item.default_ms > 0 ? item.routed_ms / item.default_ms : 0} />
                 <span className="num">{duration(item.saved_ms)}</span>
               </div>
             ))}
@@ -388,30 +497,20 @@ export function Results({
             <thead>
               <tr>
                 <th>
-                  <button type="button" onClick={() => toggleSort("query")}>
-                    查询
-                  </button>
+                  <SortButton label="查询" active={sort.key === "query"} dir={sort.dir} onClick={() => toggleSort("query")} />
                 </th>
                 <th>
-                  <button type="button" onClick={() => toggleSort("n")}>
-                    关系
-                  </button>
+                  <SortButton label="关系" active={sort.key === "n"} dir={sort.dir} onClick={() => toggleSort("n")} />
                 </th>
                 <th>
-                  <button type="button" onClick={() => toggleSort("default_ms")}>
-                    默认
-                  </button>
+                  <SortButton label="默认" active={sort.key === "default_ms"} dir={sort.dir} onClick={() => toggleSort("default_ms")} />
                 </th>
                 <th>
-                  <button type="button" onClick={() => toggleSort("routed_ms")}>
-                    路由
-                  </button>
+                  <SortButton label="路由" active={sort.key === "routed_ms"} dir={sort.dir} onClick={() => toggleSort("routed_ms")} />
                 </th>
                 <th>方法</th>
                 <th>
-                  <button type="button" onClick={() => toggleSort("speedup")}>
-                    倍数
-                  </button>
+                  <SortButton label="倍数" active={sort.key === "speedup"} dir={sort.dir} onClick={() => toggleSort("speedup")} />
                 </th>
                 <th>类别</th>
               </tr>
@@ -445,7 +544,10 @@ export function Boundary({ snapshot }: { snapshot: Snapshot }) {
   return (
     <div className="outlook">
       <div className="section-head">
-        <h2>边界</h2>
+        <div>
+          <h2>边界</h2>
+          <p className="rule-line">{snapshot.rule}</p>
+        </div>
       </div>
       <p className="outlook-lead">
         总时间比还要继续离开 1，中位数也要跟着离开 1。这一版把起点留在 JOB {times(job.speedup)}× 与 CEB {times(ceb.speedup)}×。冻结六条的中位数 {times(snapshot.frozen_six_median, 3)}×，说明顺序本身可以更快。后面四段，是要加长的技术。

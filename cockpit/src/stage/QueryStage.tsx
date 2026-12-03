@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Filter } from "reicon-react";
 import { GATE_LABEL } from "../cout";
 import { duration, methodName, times } from "../format";
+import { IdleMark, speedTick } from "../marks";
 import type { CatalogFile, CatalogQuery } from "../types";
 import { JoinPlayer } from "./JoinTree";
 import { replayModel } from "./replay";
@@ -13,11 +14,13 @@ export function QueryStage({
   catalog,
   benchmark,
   queryId,
+  rule,
   onPick,
 }: {
   catalog: CatalogFile;
   benchmark: "JOB" | "CEB";
   queryId: string;
+  rule: string;
   onPick: (benchmark: "JOB" | "CEB", id: string) => void;
 }) {
   const [gate, setGate] = useState<(typeof GATES)[number]>("all");
@@ -37,7 +40,24 @@ export function QueryStage({
       .querySelector<HTMLButtonElement>(".query-list button[aria-current='true']")
       ?.scrollIntoView({ block: "nearest" });
   }, [benchmark, queryId, gate, wide]);
-  if (!query) return <div className="state">记录没有读到</div>;
+  useEffect(() => {
+    const onKey = (event: KeyboardEvent) => {
+      if (document.body.dataset.jump === "open") return;
+      const target = event.target;
+      if (target instanceof HTMLElement && target.closest("input, textarea")) return;
+      if (event.key !== "j" && event.key !== "k") return;
+      event.preventDefault();
+      if (!query) return;
+      const index = visible.findIndex((item) => item.id === query.id);
+      if (index < 0) return;
+      const next = event.key === "j" ? Math.min(visible.length - 1, index + 1) : Math.max(0, index - 1);
+      const item = visible[next];
+      if (item && item.id !== query.id) onPick(benchmark, item.id);
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [visible, query, benchmark, onPick]);
+  if (!query) return <IdleMark label="记录没有读到" />;
   const model = replayModel(query);
   const activeAlias = alias && query.aliases.includes(alias) ? alias : null;
 
@@ -52,7 +72,7 @@ export function QueryStage({
             CEB
           </button>
         </div>
-        <div className="filters">
+        <div className="gate-row">
           {GATES.map((id) => (
             <button key={id} type="button" aria-pressed={gate === id} onClick={() => setGate(id)}>
               {id === "all" ? "全部" : GATE_LABEL[id]}
@@ -69,6 +89,7 @@ export function QueryStage({
                 <b>{item.id}</b>
                 <span>{item.aliases.length}</span>
                 <span>{GATE_LABEL[item.gate] ?? item.gate}</span>
+                <Tick speed={item.replay?.speedup ?? null} />
               </button>
             </li>
           ))}
@@ -76,9 +97,12 @@ export function QueryStage({
       </aside>
       <section className="query-main">
         <header className="section-head">
-          <h2>
-            {query.benchmark} {query.id}
-          </h2>
+          <div>
+            <h2>
+              {query.benchmark} {query.id}
+            </h2>
+            <p className="rule-line">{rule}</p>
+          </div>
           <span className="caption">
             {query.sql_name} · {query.relations.map((item) => item.table).join(" ")}
           </span>
@@ -100,6 +124,12 @@ export function QueryStage({
   );
 }
 
+function Tick({ speed }: { speed: number | null }) {
+  const tick = speedTick(speed);
+  if (tick.tone === "none") return <span className="h-tick" />;
+  return <span className={`h-tick ${tick.tone}`} style={{ width: tick.width }} />;
+}
+
 function planLabel(name: string): string {
   const base = methodName(name);
   if (name.includes("PRED")) return `${base} · 谓词`;
@@ -112,7 +142,7 @@ function MethodTable({ query }: { query: CatalogQuery }) {
   const replay = query.replay;
   const replaySeen = replay?.method ? rows.some((row) => row.name === replay.method) : true;
   return (
-    <div className="table-wrap" style={{ maxHeight: 280, marginTop: 12 }}>
+    <div className="table-wrap table-short">
       <table>
         <thead>
           <tr>
