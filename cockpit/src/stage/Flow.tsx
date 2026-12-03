@@ -1,12 +1,19 @@
 import { useState } from "react";
-import { Cpu } from "reicon-react";
 import { duration, methodName, times } from "../format";
 import type { CatalogQuery } from "../types";
 import { JoinPlayer } from "./JoinTree";
 import { QuboBand } from "./QuboBand";
 import { replayModel } from "./replay";
 
-export function Flow({ query }: { query: CatalogQuery }) {
+const PHASES = [
+  ["统计", "基数与选择率进入代价。变量数不随表行数增长。"],
+  ["QUBO", "关系、谓词、松弛三段变量，只回放解码后的顺序。"],
+  ["采样", "读数 64，步数 80，种子 0。页面不补没有保存的比特轨迹。"],
+  ["写回", "提示按别名序写成 Leading。扫描和连接算子仍由 PostgreSQL 决定。"],
+  ["验收", "五道闸都通过才进入路由，否则留在默认计划。"],
+] as const;
+
+export function Flow({ query, rule }: { query: CatalogQuery; rule: string }) {
   const model = replayModel(query);
   const [step, setStep] = useState(0);
   const method = query.methods.find((item) => item.name === query.played) ?? null;
@@ -20,49 +27,43 @@ export function Flow({ query }: { query: CatalogQuery }) {
     ["速度 ≥ 80%", speed != null && speed >= 0.8],
   ] as const;
 
+  const names = model.names;
+  const last = Math.max(names.length - 1, 0);
+  const phase = last === 0 ? 0 : Math.min(4, Math.round((step / last) * 4));
   return (
     <div className="grid">
       <div className="section-head">
-        <h2>
-          流程 · {query.benchmark} {query.id}
-        </h2>
+        <div>
+          <h2>
+            流程 · {query.benchmark} {query.id}
+          </h2>
+          <p className="rule-line">{rule}</p>
+        </div>
         <span className="caption">{query.played ? methodName(query.played) : "默认计划"}</span>
       </div>
-      <div className="flow flow-five">
-        <article className="step">
-          <div className="kicker">01 统计</div>
-          <strong>基数与选择率</strong>
-          <p>
-            {query.aliases.length} 个关系，{query.predicates.length} 个非 1 选择率。变量数 {query.qubo.V + query.qubo.PRED + query.qubo.SLACK}，不随表行数增长。
-          </p>
-        </article>
-        <article className="step">
-          <div className="kicker">
-            <Cpu size={14} weight="Outline" /> 02 QUBO
-          </div>
-          <strong>左深顺序</strong>
-          <p>
-            关系块 {query.qubo.V}，谓词块 {query.qubo.PRED}，松弛块 {query.qubo.SLACK}。连接步 {query.qubo.J}。
-          </p>
-        </article>
-        <article className="step">
-          <div className="kicker">03 采样</div>
-          <strong>SimCIM / bSB / dSB</strong>
-          <p>读数 64，步数 80，种子 0。页面只回放解码后的顺序。</p>
-        </article>
-        <article className="step">
-          <div className="kicker">04 写回</div>
-          <strong>Leading</strong>
-          <p>{query.leading ? "提示按别名序写回，扫描和连接算子仍由 PostgreSQL 决定。" : "这条查询没有写回顺序。"}</p>
-        </article>
-        <article className="step">
-          <div className="kicker">05 验收</div>
-          <strong>{query.gate === "passed" ? "进入路由" : "留在默认"}</strong>
-          <p>
-            默认 {defaultMs == null ? "—" : duration(defaultMs)}
-            {speed == null ? "" : `，倍数 ${times(speed)}`}
-          </p>
-        </article>
+      <div>
+        <div className="process" aria-hidden="true">
+          {PHASES.map((item, index) => (
+            <i key={item[0]} className={index === phase ? "on" : ""} />
+          ))}
+        </div>
+        <div className="process-labels">
+          {PHASES.map((item, index) => (
+            <span key={item[0]} className={index === phase ? "on" : ""}>
+              {item[0]}
+            </span>
+          ))}
+        </div>
+        <p className="caption process-copy">
+          {PHASES[phase][1]}
+          {phase === 0
+            ? ` ${query.aliases.length} 个关系，${query.predicates.length} 个非 1 选择率。`
+            : phase === 1
+              ? ` 关系块 ${query.qubo.V}，谓词块 ${query.qubo.PRED}，松弛块 ${query.qubo.SLACK}。`
+              : phase === 4
+                ? ` 默认 ${defaultMs == null ? "—" : duration(defaultMs)}${speed == null ? "" : `，倍数 ${times(speed)}`}。`
+                : ""}
+        </p>
       </div>
       <section className="grid two">
         <article className="plate">

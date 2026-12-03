@@ -73,7 +73,14 @@ export function JoinPlayer({
           }}
           aria-label={playing ? "暂停" : "播放"}
         >
-          {playing ? <Pause size={16} weight="Outline" /> : <Play size={16} weight="Outline" />}
+          <span className="icon-swap">
+            <span className={playing ? "off" : "on"}>
+              <Play size={16} weight="Outline" />
+            </span>
+            <span className={playing ? "on" : "off"}>
+              <Pause size={16} weight="Outline" />
+            </span>
+          </span>
         </button>
         <button type="button" onClick={() => setStep((value) => Math.min(last, value + 1))} aria-label="下一步">
           <SkipNext size={16} weight="Outline" />
