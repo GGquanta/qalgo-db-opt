@@ -2,6 +2,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { Database, Key2 } from "reicon-react";
 import type { CatalogFile, CatalogQuery, SchemaFile, SchemaTable } from "../types";
 import { compact } from "../cout";
+import { RuleNote } from "../marks";
 
 const NODE_W = 120;
 const NODE_H = 36;
@@ -40,7 +41,7 @@ export function SchemaView({
       <div className="section-head">
         <div>
           <h2>结构</h2>
-          <p className="rule-line">{rule}</p>
+          <RuleNote text={rule} />
         </div>
       </div>
       <div className="schema-desk" ref={deskRef}>

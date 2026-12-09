@@ -65,7 +65,7 @@ export function Dial({
             />
           );
         })}
-        <circle cx="280" cy="280" r="214" fill="none" stroke="rgba(244,239,230,0.12)" strokeWidth="1" />
+        <circle cx="280" cy="280" r="214" fill="none" stroke="rgba(18,32,51,0.14)" strokeWidth="1" />
         <circle
           className={draw ? "dial-arc draw" : "dial-arc"}
           cx="280"
@@ -82,7 +82,7 @@ export function Dial({
           }}
         />
         <path id="dial-spec" d="M280,280 m-188,0 a188,188 0 1,1 376,0 a188,188 0 1,1 -376,0" fill="none" />
-        <text fill="rgba(244,239,230,0.45)" fontSize="11" letterSpacing="0" fontFamily="Allo, sans-serif">
+        <text fill="rgba(18,32,51,0.45)" fontSize="11" letterSpacing="0" fontFamily="Allo, sans-serif">
           <textPath href="#dial-spec">{spec}</textPath>
         </text>
         {queries.map((item, index) => (

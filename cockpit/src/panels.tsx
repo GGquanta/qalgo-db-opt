@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { Cpu, Database, Diagram, Filter, Layer, Server } from "reicon-react";
-import { Proportion } from "./marks";
+import { Proportion, RuleNote } from "./marks";
 import { Dial, dialQueries, dialShouldDraw } from "./stage/Dial";
 import { SequencePlayer } from "./stage/JoinTree";
 import { bucketName, duration, methodName, times } from "./format";
@@ -86,7 +86,7 @@ export function Overview({
   const queries = dialQueries(job.queries);
   return (
     <div className={enter ? "instrument enter" : "instrument"}>
-      <p className="rule-line">{snapshot.rule}</p>
+      <RuleNote text={snapshot.rule} />
       <section className="instrument-stage" ref={stageRef}>
         <i className="reg tl" />
         <i className="reg tr" />
@@ -218,7 +218,7 @@ export function Literature({ snapshot }: { snapshot: Snapshot }) {
       <div className="section-head">
         <div>
           <h2>文献</h2>
-          <p className="rule-line">{snapshot.rule}</p>
+          <RuleNote text={snapshot.rule} />
         </div>
       </div>
       <div className="papers">
@@ -313,7 +313,7 @@ export function Paths({ snapshot }: { snapshot: Snapshot }) {
       <div className="section-head">
         <div>
           <h2>路径</h2>
-          <p className="rule-line">{snapshot.rule}</p>
+          <RuleNote text={snapshot.rule} />
         </div>
       </div>
       <div className="paths">
@@ -417,7 +417,7 @@ export function Results({
       <div className="section-head">
         <div>
           <h2>结果</h2>
-          <p className="rule-line">{snapshot.rule}</p>
+          <RuleNote text={snapshot.rule} />
         </div>
         <div className="toggles">
           <button type="button" aria-pressed={which === "JOB"} onClick={() => setWhich("JOB")}>
@@ -546,7 +546,7 @@ export function Boundary({ snapshot }: { snapshot: Snapshot }) {
       <div className="section-head">
         <div>
           <h2>边界</h2>
-          <p className="rule-line">{snapshot.rule}</p>
+          <RuleNote text={snapshot.rule} />
         </div>
       </div>
       <p className="outlook-lead">

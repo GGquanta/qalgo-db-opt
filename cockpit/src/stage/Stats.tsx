@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import { GATE_LABEL } from "../cout";
 import { duration, times } from "../format";
+import { RuleNote } from "../marks";
 import type { GateCounts, Snapshot } from "../types";
 
 const ORDER = ["missing", "short", "hint", "signature", "goo", "slow", "passed"] as const;
@@ -31,7 +32,7 @@ export function Stats({
       <div className="section-head">
         <div>
           <h2>统计</h2>
-          <p className="rule-line">{snapshot.rule}</p>
+          <RuleNote text={snapshot.rule} />
         </div>
         <div className="toggles">
           <button type="button" aria-pressed={benchmark === "JOB"} onClick={() => onBenchmark("JOB")}>
@@ -58,14 +59,17 @@ export function Stats({
             分子是默认执行时间之和，分母是按参与规则改写之后的执行时间之和。中位数是 {times(workload.median_speedup)}，和这个比值不是同一个量。
           </p>
           {benchmark === "CEB" && (
-            <div className="toggles" style={{ marginTop: 12, width: "fit-content" }}>
-              <button type="button" aria-pressed={!dropQ80} onClick={() => setDropQ80(false)}>
-                全部
-              </button>
-              <button type="button" aria-pressed={dropQ80} onClick={() => setDropQ80(true)}>
-                去掉 q80
-              </button>
-            </div>
+            <>
+              <div className="toggles" style={{ marginTop: 12, width: "fit-content" }}>
+                <button type="button" aria-pressed={!dropQ80} onClick={() => setDropQ80(false)}>
+                  全部
+                </button>
+                <button type="button" aria-pressed={dropQ80} onClick={() => setDropQ80(true)}>
+                  去掉 q80
+                </button>
+              </div>
+              <p className="caption">数字会马上重算。再点「全部」就回到原来的比值。</p>
+            </>
           )}
         </article>
         <article className="plate">

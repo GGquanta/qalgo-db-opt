@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { duration, methodName, times } from "../format";
+import { RuleNote } from "../marks";
 import type { CatalogQuery } from "../types";
 import { JoinPlayer } from "./JoinTree";
 import { QuboBand } from "./QuboBand";
@@ -37,7 +38,7 @@ export function Flow({ query, rule }: { query: CatalogQuery; rule: string }) {
           <h2>
             流程 · {query.benchmark} {query.id}
           </h2>
-          <p className="rule-line">{rule}</p>
+            <RuleNote text={rule} />
         </div>
         <span className="caption">{query.played ? methodName(query.played) : "默认计划"}</span>
       </div>

@@ -2,7 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Filter } from "reicon-react";
 import { GATE_LABEL } from "../cout";
 import { duration, methodName, times } from "../format";
-import { IdleMark, speedTick } from "../marks";
+import { IdleMark, RuleNote, speedTick } from "../marks";
 import type { CatalogFile, CatalogQuery } from "../types";
 import { JoinPlayer } from "./JoinTree";
 import { replayModel } from "./replay";
@@ -25,6 +25,7 @@ export function QueryStage({
 }) {
   const [gate, setGate] = useState<(typeof GATES)[number]>("all");
   const [wide, setWide] = useState(false);
+  const [showGates, setShowGates] = useState(false);
   const [alias, setAlias] = useState<string | null>(null);
   const pool = catalog.queries.filter((item) => item.benchmark === benchmark);
   const visible = useMemo(() => {
@@ -42,7 +43,7 @@ export function QueryStage({
   }, [benchmark, queryId, gate, wide]);
   useEffect(() => {
     const onKey = (event: KeyboardEvent) => {
-      if (document.body.dataset.jump === "open") return;
+      if (document.body.dataset.jump === "open" || document.body.dataset.chord === "1") return;
       const target = event.target;
       if (target instanceof HTMLElement && target.closest("input, textarea")) return;
       if (event.key !== "j" && event.key !== "k") return;
@@ -60,6 +61,8 @@ export function QueryStage({
   if (!query) return <IdleMark label="记录没有读到" />;
   const model = replayModel(query);
   const activeAlias = alias && query.aliases.includes(alias) ? alias : null;
+  const gateName = gate === "all" ? "全部" : GATE_LABEL[gate];
+  const inList = visible.some((item) => item.id === query.id);
 
   return (
     <div className="query-desk">
@@ -72,16 +75,39 @@ export function QueryStage({
             CEB
           </button>
         </div>
-        <div className="gate-row">
-          {GATES.map((id) => (
-            <button key={id} type="button" aria-pressed={gate === id} onClick={() => setGate(id)}>
-              {id === "all" ? "全部" : GATE_LABEL[id]}
+        <button type="button" className="text-link" aria-expanded={showGates} onClick={() => setShowGates((value) => !value)}>
+          <Filter size={12} weight="Outline" /> 筛选 · {gateName}
+          {wide ? " · 不少于 8 张表" : ""}
+        </button>
+        {showGates && (
+          <div className="gate-row">
+            {GATES.map((id) => (
+              <button key={id} type="button" aria-pressed={gate === id} onClick={() => setGate(id)}>
+                {id === "all" ? "全部" : GATE_LABEL[id]}
+              </button>
+            ))}
+            <button type="button" aria-pressed={wide} onClick={() => setWide((value) => !value)}>
+              不少于 8 张表
             </button>
-          ))}
-          <button type="button" aria-pressed={wide} onClick={() => setWide((value) => !value)}>
-            <Filter size={12} weight="Outline" /> ≥8 表
-          </button>
-        </div>
+          </div>
+        )}
+        <p className="caption list-count">{visible.length} 条 · j 下一条，k 上一条</p>
+        {visible.length === 0 && (
+          <div className="edge">
+            <p>这个筛选下没有查询。</p>
+            <button
+              type="button"
+              className="text-action"
+              onClick={() => {
+                setGate("all");
+                setWide(false);
+              }}
+            >
+              清除筛选
+            </button>
+          </div>
+        )}
+        {visible.length > 0 && !inList && <p className="caption">当前 {query.id} 不在这个筛选里。清除后它会回到列表。</p>}
         <ul>
           {visible.map((item) => (
             <li key={item.id}>
@@ -101,7 +127,7 @@ export function QueryStage({
             <h2>
               {query.benchmark} {query.id}
             </h2>
-            <p className="rule-line">{rule}</p>
+            <RuleNote text={rule} />
           </div>
           <span className="caption">
             {query.sql_name} · {query.relations.map((item) => item.table).join(" ")}
