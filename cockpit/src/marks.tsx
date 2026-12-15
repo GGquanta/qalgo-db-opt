@@ -1,3 +1,5 @@
+import { useState } from "react";
+
 export function Proportion({ ratio }: { ratio: number }) {
   const over = ratio > 1;
   const width = over ? 100 : Math.max(0, Math.min(1, ratio)) * 100;
@@ -8,7 +10,29 @@ export function Proportion({ ratio }: { ratio: number }) {
   );
 }
 
-export function IdleMark({ label }: { label: string }) {
+export function RuleNote({ text }: { text: string }) {
+  const [open, setOpen] = useState(false);
+  return (
+    <div className="rule-note">
+      <button type="button" aria-expanded={open} onClick={() => setOpen((value) => !value)}>
+        {open ? "收起判定规则" : "这次怎么算数"}
+      </button>
+      {open && <p className="rule-line">{text}</p>}
+    </div>
+  );
+}
+
+export function IdleMark({
+  label,
+  detail,
+  action,
+  onAction,
+}: {
+  label: string;
+  detail?: string;
+  action?: string;
+  onAction?: () => void;
+}) {
   const ticks = Array.from({ length: 8 }, (_, index) => {
     const angle = -Math.PI / 2 + index * (Math.PI / 4);
     return {
@@ -27,6 +51,12 @@ export function IdleMark({ label }: { label: string }) {
         ))}
       </svg>
       <p>{label}</p>
+      {detail && <p className="caption">{detail}</p>}
+      {action && onAction && (
+        <button type="button" className="text-action" onClick={onAction}>
+          {action}
+        </button>
+      )}
     </div>
   );
 }
