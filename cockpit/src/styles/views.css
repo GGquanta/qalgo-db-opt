@@ -361,3 +361,51 @@ button.cell:hover { background: var(--accent-wash); transform: translateY(-1px);
   .hl-flow li::after { display: none; }
   .hl-card { padding: 16px; }
 }
+
+/* datasets */
+.ds-page { display: grid; gap: 16px; max-width: 1120px; }
+.ds-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.ds-card { display: flex; flex-direction: column; gap: 12px; padding: 20px; }
+.ds-head { display: flex; align-items: center; gap: 12px; }
+.ds-head h3 { margin: 0; font-family: var(--font-display); font-size: 1.125rem; letter-spacing: -0.02em; }
+.ds-head p { margin: 2px 0 0; color: var(--dim); font-size: 0.8125rem; }
+.ds-tag { display: inline-grid; place-items: center; min-width: 48px; height: 32px; padding: 0 10px; border-radius: 6px; background: var(--graphite); color: var(--graphite-ink); font-family: var(--font-mono); font-weight: 600; font-size: 0.8125rem; letter-spacing: 0.04em; }
+.ds-about { margin: 0; line-height: 1.7; text-wrap: pretty; }
+.ds-facts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--paper-2); }
+.ds-facts > div { padding: 10px 12px; border-right: 1px solid var(--line); min-width: 0; }
+.ds-facts > div:last-child { border-right: 0; }
+.ds-facts dt { color: var(--faint); font-size: 0.75rem; }
+.ds-facts dd { margin: 2px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
+.ds-chart { display: grid; gap: 8px; }
+.ds-hist { display: flex; align-items: flex-end; gap: 4px; height: 72px; padding: 0 0 18px; border-bottom: 1px solid var(--line-strong); }
+.ds-hist > div { position: relative; flex: 1 1 0; max-width: 28px; height: 100%; display: flex; align-items: flex-end; }
+.ds-hist i { display: block; width: 100%; border-radius: 3px 3px 0 0; background: var(--accent-2); transform-origin: bottom; animation: ds-rise 600ms var(--ease) both; }
+.ds-hist > div:hover i { background: var(--accent); }
+.ds-hist span { position: absolute; left: 0; right: 0; bottom: -18px; text-align: center; font-family: var(--font-mono); font-size: 0.6875rem; color: var(--faint); }
+@keyframes ds-rise { from { transform: scaleY(0); } }
+.ds-source, .ds-role { margin: 0; font-size: 0.8125rem; color: var(--dim); line-height: 1.6; }
+.ds-source a { color: var(--accent-deep); }
+.ds-role { padding: 8px 12px; border-left: 2px solid var(--accent); background: var(--accent-wash); color: var(--ink); }
+.ds-actions { display: flex; gap: 8px; margin-top: auto; flex-wrap: wrap; }
+
+.ds-entry { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; padding: 20px; background-image: linear-gradient(135deg, var(--accent-wash), transparent 60%); }
+.ds-entry h2 { margin: 4px 0 8px; font-family: var(--font-display); font-size: 1.25rem; letter-spacing: -0.02em; }
+.ds-entry p { margin: 0 0 12px; max-width: 40em; color: var(--dim); line-height: 1.65; }
+.ds-entry-cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; align-content: center; }
+.ds-mini { appearance: none; display: grid; gap: 6px; justify-items: start; padding: 12px; text-align: start; color: inherit; background: var(--paper); border: 1px solid var(--line); border-radius: 8px; box-shadow: var(--shadow-card); transition: transform var(--dur-micro) var(--ease), border-color var(--dur-micro) var(--ease); }
+.ds-mini:hover { transform: translateY(-2px); border-color: var(--accent-edge); }
+.ds-mini b { font-size: 0.875rem; }
+.ds-mini span:last-child { color: var(--dim); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+
+@container stage (min-width: 820px) {
+  .ds-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ds-entry { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; }
+}
+@container stage (max-width: 560px) {
+  .ds-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ds-facts > div:nth-child(2) { border-right: 0; }
+  .ds-facts > div:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .ds-entry-cards { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { .ds-hist i { animation: none; } }
+.ds-compare th, .ds-compare td { text-align: start; } .ds-compare td:first-child { color: var(--dim); }

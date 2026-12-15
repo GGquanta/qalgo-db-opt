@@ -3,7 +3,7 @@ WORKDIR /src
 COPY cockpit/package.json cockpit/package-lock.json ./
 RUN npm ci
 COPY cockpit/ ./
-RUN npm run build
+RUN npm run build:docker
 
 FROM postgres:16-bookworm
 

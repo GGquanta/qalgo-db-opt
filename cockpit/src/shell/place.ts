@@ -1,24 +1,56 @@
-import { Activity, Atom, Book, Chart, Cpu, Database, Hierarchy, Layer } from "reicon-react";
+import type { IconComponent } from "reicon-react";
+import { Activity, Archive, Atom, Book, Chart, Cpu, Database, Hierarchy, Layer, Server, TerminalSquare } from "reicon-react";
+import { dockerSurface } from "../surface";
 
-export const SECTIONS = [
+export type SectionId =
+  | "overview"
+  | "schema"
+  | "query"
+  | "flow"
+  | "stats"
+  | "result"
+  | "datasets"
+  | "literature"
+  | "path"
+  | "boundary"
+  | "service"
+  | "sql";
+
+type SectionRow = readonly [SectionId, string, IconComponent, string];
+
+const CORE: readonly SectionRow[] = [
   ["overview", "总览", Activity, "o"],
   ["schema", "结构", Database, "s"],
   ["query", "查询", Layer, "q"],
   ["flow", "流程", Cpu, "f"],
   ["stats", "统计", Chart, "t"],
   ["result", "结果", Chart, "r"],
+  ["datasets", "数据集", Archive, "d"],
   ["literature", "文献", Book, "l"],
   ["path", "路径", Hierarchy, "p"],
   ["boundary", "边界", Atom, "b"],
-] as const;
+];
 
-export const GROUPS = [
-  ["先看", ["overview"]],
-  ["工作台", ["schema", "query", "flow", "stats", "result"]],
-  ["记录", ["literature", "path", "boundary"]],
-] as const;
+const MANAGE: readonly SectionRow[] = [
+  ["service", "服务", Server, "v"],
+  ["sql", "SQL", TerminalSquare, "x"],
+];
 
-export type SectionId = (typeof SECTIONS)[number][0];
+export const SECTIONS: readonly SectionRow[] = dockerSurface ? [...CORE, ...MANAGE] : CORE;
+
+export const GROUPS: readonly (readonly [string, readonly SectionId[]])[] = dockerSurface
+  ? [
+      ["先看", ["overview"]],
+      ["工作台", ["schema", "query", "flow", "stats", "result"]],
+      ["运行", ["service", "sql"]],
+      ["记录", ["datasets", "literature", "path", "boundary"]],
+    ]
+  : [
+      ["先看", ["overview"]],
+      ["工作台", ["schema", "query", "flow", "stats", "result"]],
+      ["记录", ["datasets", "literature", "path", "boundary"]],
+    ];
+
 export type Bench = "JOB" | "CEB";
 
 export interface Place {
@@ -31,7 +63,7 @@ export interface Place {
 
 export const INITIAL: Place = { section: "overview", benchmark: "JOB", query: "q27", table: "title", stats: "JOB" };
 
-export const CHORD: Record<string, SectionId> = Object.fromEntries(SECTIONS.map((item) => [item[3], item[0]])) as Record<string, SectionId>;
+export const CHORD: Record<string, SectionId> = Object.fromEntries(SECTIONS.map((item) => [item[3], item[0]]));
 
 export function applyHash(hash: string, previous: Place): Place {
   const parts = hash.replace("#", "").split("/").filter(Boolean);
@@ -67,9 +99,9 @@ export function samePlace(a: Place, b: Place): boolean {
 }
 
 export function labelOf(id: SectionId): string {
-  return SECTIONS.find((item) => item[0] === id)?.[1] ?? id;
+  return [...CORE, ...MANAGE].find((item) => item[0] === id)?.[1] ?? id;
 }
 
 export function groupOf(id: SectionId): string {
-  return GROUPS.find((group) => (group[1] as readonly string[]).includes(id))?.[0] ?? "";
+  return GROUPS.find((group) => group[1].includes(id))?.[0] ?? "";
 }

@@ -1,0 +1,9 @@
+# 搜索时跳过本机下载和镜像打包留下的大目录。
+/data/
+/pgdata/
+/third_party/
+node_modules/
+cockpit/dist/
+*.tgz
+*.tar
+*.tar.gz

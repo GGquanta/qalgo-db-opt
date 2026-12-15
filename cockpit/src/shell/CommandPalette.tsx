@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { GATE_LABEL } from "../cout";
 import { Kbd } from "../marks";
 import type { CatalogFile } from "../types";
+import { dockerSurface } from "../surface";
 import { labelOf, SECTIONS, type Place, type SectionId } from "./place";
 
 export const GATE_IDS = ["all", "passed", "slow", "short", "hint", "goo", "signature", "missing"] as const;
@@ -34,9 +35,12 @@ function rank(section: SectionId, id: string): number {
     schema: ["open", "flow", "result"],
     stats: ["result", "open", "overview"],
     result: ["open", "stats", "overview"],
+    datasets: ["schema", "stats", "overview"],
     literature: ["path", "boundary", "overview"],
     path: ["boundary", "overview", "literature"],
     boundary: ["overview", "path", "literature"],
+    service: ["sql", "stats"],
+    sql: ["service", "stats"],
   };
   const index = (order[section] ?? []).indexOf(id);
   return index === -1 ? 20 : index;
@@ -118,16 +122,17 @@ export function CommandPalette({
       { id: "pin", group: "这条查询", hint: api.pinned(place.benchmark, place.query) ? "取消" : "钉住", title: `${api.pinned(place.benchmark, place.query) ? "取消钉住" : "钉住"} ${here}`, keys: "p", run: () => api.togglePin(place.benchmark, place.query) },
       ...(hasLeading ? [{ id: "copy", group: "这条查询", hint: "复制", title: `复制 ${here} 的 Leading 提示`, keys: "c", run: api.copyLeading }] : []),
     ];
-    const dest: Row[] = (
-      [
-        ["overview", "看总时间"],
-        ["stats", `比较 ${place.stats} 的总时间`],
-        ["result", "看速度分布"],
-        ["literature", "看来处文献"],
-        ["path", "看实验路径"],
-        ["boundary", "看往后四件事"],
-      ] as const
-    ).map(([id, title]) => ({ id: `dest-${id}`, group: "去向", hint: "去", title, keys: chordOf(id), run: () => api.go(id, `已打开${labelOf(id)}`) }));
+    const destinations: [SectionId, string][] = [
+      ["overview", "看总时间"],
+      ["stats", `比较 ${place.stats} 的总时间`],
+      ["result", "看速度分布"],
+      ["datasets", "看 JOB 与 CEB 数据集介绍"],
+      ["literature", "看来处文献"],
+      ["path", "看实验路径"],
+      ["boundary", "看往后四件事"],
+    ];
+    if (dockerSurface) destinations.push(["service", "看服务状态"], ["sql", "执行 SQL"]);
+    const dest: Row[] = destinations.map(([id, title]) => ({ id: `dest-${id}`, group: "去向", hint: "去", title, keys: chordOf(id), run: () => api.go(id, `已打开${labelOf(id)}`) }));
     const sorted = [...context, ...dest].sort((a, b) => rank(place.section, a.id.replace("dest-", "")) - rank(place.section, b.id.replace("dest-", "")));
     const filtered = needle ? sorted.filter((row) => `${row.title} ${row.hint}`.toLowerCase().includes(needle)) : sorted;
     // keep groups contiguous after sorting

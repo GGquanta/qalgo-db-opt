@@ -1,0 +1,136 @@
+# 公开仓库的镜像打包。推送到 ghcr.io/<owner>/<repo>，仓库公开后把包设为公开。
+# 镜像在构建时装入 IMDb，只出 linux/amd64。请放在公开仓库的 ubuntu-latest 上跑。
+
+name: 打包 Docker 镜像
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+    paths:
+      - Dockerfile
+      - .dockerignore
+      - docker/**
+      - lab/**
+      - cockpit/**
+      - .github/workflows/docker-image.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docker-image-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  package:
+    name: 构建并发布
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    permissions:
+      contents: read
+      packages: write
+    env:
+      BUILDKIT_PROGRESS: plain
+    steps:
+      - name: 腾出磁盘
+        run: |
+          sudo rm -rf \
+            /usr/share/dotnet \
+            /usr/local/lib/android \
+            /opt/ghc \
+            /opt/hostedtoolcache \
+            /usr/local/share/boost \
+            /usr/share/swift
+          avail_kb="$(df -Pk / | awk 'NR==2 {print $4}')"
+          df -h /
+          if [ "${avail_kb}" -lt 40000000 ]; then
+            echo "可用磁盘不足 40GB。IMDb 装载需要公开仓库的 ubuntu-latest。"
+            exit 1
+          fi
+
+      - name: 检出
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: 镜像名
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}" >> "${GITHUB_ENV}"
+
+      - name: 准备 Buildx
+        uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+
+      - name: 登录 GHCR
+        if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+        uses: docker/login-action@8aa5831fb8d48d8f76594c7ddde61ae58019f550 # v4.8.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 镜像标签
+        id: meta
+        uses: docker/metadata-action@dc802804100637a589fabce1cb79ff13a1411302 # v6.2.0
+        with:
+          images: ${{ env.IMAGE }}
+          flavor: |
+            latest=false
+          tags: |
+            type=raw,value=latest,enable={{is_default_branch}}
+            type=ref,event=branch
+            type=ref,event=tag
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=sha,format=long
+
+      - name: 检查构建缓存
+        id: cache
+        continue-on-error: true
+        run: docker buildx imagetools inspect "${IMAGE}:buildcache" >/dev/null
+
+      - name: 构建并推送
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          context: .
+          platforms: linux/amd64
+          shm-size: 2g
+          push: ${{ github.event_name != 'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}
+          annotations: ${{ steps.meta.outputs.annotations }}
+          cache-from: ${{ steps.cache.outcome == 'success' && format('type=registry,ref={0}:buildcache', env.IMAGE) || '' }}
+          cache-to: ${{ github.event_name != 'pull_request' && format('type=registry,ref={0}:buildcache,mode=max,ignore-error=true', env.IMAGE) || '' }}
+          provenance: ${{ github.event_name != 'pull_request' && 'mode=max' || 'false' }}
+          sbom: ${{ github.event_name != 'pull_request' }}
+
+      - name: 公开镜像包
+        if: github.event_name != 'pull_request' && github.repository_visibility == 'public'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          pkg="${GITHUB_REPOSITORY#*/}"
+          pkg="${pkg,,}"
+          for attempt in 1 2 3 4 5 6; do
+            if gh api --method PATCH \
+              -H "Accept: application/vnd.github+json" \
+              "/user/packages/container/${pkg}/visibility" \
+              -f visibility=public; then
+              echo "镜像包 ${pkg} 已公开"
+              exit 0
+            fi
+            echo "第 ${attempt} 次设置公开失败，10 秒后重试"
+            sleep 10
+          done
+          echo "无法把 GHCR 包设为公开：/user/packages/container/${pkg}/visibility"
+          exit 1
+
+      - name: 写入摘要
+        if: github.event_name != 'pull_request'
+        run: |
+          {
+            echo "## 镜像"
+            echo
+            echo '```'
+            echo "${{ steps.meta.outputs.tags }}"
+            echo '```'
+          } >> "${GITHUB_STEP_SUMMARY}"

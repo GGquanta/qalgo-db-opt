@@ -11,6 +11,14 @@ docker compose build
 docker compose up
 ```
 
+公开镜像在 `ghcr.io/ggquanta/qalgo-db-opt`。`latest` 跟随 `main`，只提供 `linux/amd64`。
+
+```bash
+docker pull ghcr.io/ggquanta/qalgo-db-opt:latest
+docker tag ghcr.io/ggquanta/qalgo-db-opt:latest qalgo-db-opt:local
+docker compose up
+```
+
 驾驶舱在 8080，数据库在 5433。
 
 ```bash

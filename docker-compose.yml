@@ -20,6 +20,9 @@ services:
       COCKPIT_ROOT: /opt/qalgo/cockpit
       LIVE_DIR: /var/qalgo/live
       PORT: "8080"
+      PGHOST: db
+      PGPORT: "5432"
+      PGUSER: postgres
     volumes:
       - live:/var/qalgo/live
     depends_on:

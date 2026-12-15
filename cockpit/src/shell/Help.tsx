@@ -1,9 +1,12 @@
 import { useEffect, useRef } from "react";
 import { Kbd } from "../marks";
+import { SECTIONS } from "./place";
+
+const chord = SECTIONS.map((item) => `${item[3]} ${item[1]}`).join("，");
 
 const KEYS: [string[], string][] = [
   [["/"], "打开指令。也可以按 Ctrl 或 Command 加 K。指令里能直接写：回放 q27、筛选 更慢、去掉 q80。"],
-  [["g", "o q s f t r"], "先按 g，再按一个字母：o 总览，q 查询，s 结构，f 流程，t 统计，r 结果，l 文献，p 路径，b 边界。"],
+  [["g", SECTIONS.map((item) => item[3]).join(" ")], `先按 g，再按一个字母：${chord}。`],
   [["j", "k"], "在查询列表里下一条、上一条，到头就停。"],
   [["1", "2"], "在查询、流程、统计里切到 JOB、CEB。"],
   [["p"], "钉住当前查询，它会停在侧栏。再按一次取消。"],

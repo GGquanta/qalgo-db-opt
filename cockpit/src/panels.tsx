@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { Layer } from "reicon-react";
 import { EmptyState, Missing, Panel, Proportion, RuleNote, Segmented, SignalStrip } from "./marks";
 import { Highlights } from "./highlights";
+import { DatasetsEntry } from "./datasets";
 import { Dial, dialQueries, dialShouldDraw } from "./stage/Dial";
 import { SequencePlayer } from "./stage/JoinTree";
 import { useUndo } from "./shell/undo";
@@ -176,6 +177,7 @@ export function Overview({
         </div>
       </section>
       <Highlights snapshot={snapshot} onOpen={onOpen} />
+      <DatasetsEntry snapshot={snapshot} onOpen={onOpen} />
       <Panel title="冻结六条" desc="这六条的顺序在这次实验里固定下来。每格是速度比，下面是默认和执行时间，细条是执行占默认的比例。" bodyClass="flush">
         <div className="strip">
           {snapshot.frozen_six.map((row) => (

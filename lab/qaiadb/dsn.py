@@ -5,7 +5,7 @@ from __future__ import annotations
 import os
 
 
-def libpq_dsn(dbname: str) -> str:
+def libpq_dsn(dbname: str, application_name: str = "") -> str:
     host = os.environ.get("PGHOST", "127.0.0.1")
     port = os.environ.get("PGPORT", "5432")
     user = os.environ.get("PGUSER", "postgres")
@@ -13,4 +13,6 @@ def libpq_dsn(dbname: str) -> str:
     parts = [f"host={host}", f"port={port}", f"dbname={dbname}", f"user={user}"]
     if password:
         parts.append(f"password={password}")
+    if application_name:
+        parts.append(f"application_name={application_name}")
     return " ".join(parts)

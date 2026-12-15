@@ -16,6 +16,7 @@ export function Topbar({
   onMenu: () => void;
 }) {
   const withQuery = place.section === "query" || place.section === "flow";
+  const manage = place.section === "service" || place.section === "sql";
   const group = groupOf(place.section);
   return (
     <header className="topbar">
@@ -38,9 +39,11 @@ export function Topbar({
       <span className="topbar-spacer" />
       <button type="button" className="key" onClick={onAction} title="当前位置的下一步">
         {action}
-        <span className="mono st-hide-s">
-          {place.benchmark} {place.query}
-        </span>
+        {!manage && (
+          <span className="mono st-hide-s">
+            {place.benchmark} {place.query}
+          </span>
+        )}
       </button>
       <button type="button" className="cmd-trigger" onClick={onPalette} aria-label="打开指令">
         <Search size={14} weight="Outline" />

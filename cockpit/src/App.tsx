@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
 import { ErrorState, IdleMark, SkeletonView } from "./marks";
+import { Datasets } from "./datasets";
 import { Boundary, Literature, Overview, Paths, Results } from "./panels";
 import { CommandPalette, type Gate, type PaletteApi } from "./shell/CommandPalette";
 import { Help } from "./shell/Help";
-import { applyHash, CHORD, hashOf, INITIAL, labelOf, samePlace, type Bench, type Place, type SectionId } from "./shell/place";
+import { applyHash, CHORD, hashOf, INITIAL, labelOf, samePlace, SECTIONS, type Bench, type Place, type SectionId } from "./shell/place";
 import { usePins, type Pin } from "./shell/pins";
 import { Sidebar } from "./shell/Sidebar";
 import { StatusBar } from "./shell/StatusBar";
@@ -15,7 +16,10 @@ import { Topbar } from "./shell/Topbar";
 import { Flow } from "./stage/Flow";
 import { QueryStage } from "./stage/QueryStage";
 import { SchemaView } from "./stage/Schema";
+import { ServiceView } from "./stage/Service";
+import { SqlConsole } from "./stage/SqlConsole";
 import { Stats } from "./stage/Stats";
+import { dockerSurface } from "./surface";
 import type { CatalogFile, CatalogQuery, LiveRun, SchemaFile, Snapshot } from "./types";
 
 const COLLAPSE_KEY = "qalgo-side-collapsed";
@@ -36,6 +40,9 @@ function Intent({ section, go }: { section: SectionId; go: (hash: string) => voi
     query: <>左边换查询（<kbd>j</kbd> <kbd>k</kbd>），中间是语句，右边回放连接顺序。按 <kbd>p</kbd> 钉住，<kbd>c</kbd> 复制提示。</>,
     flow: <>播放走到哪，上面五个方块就停在哪。变量带和五道闸跟着这条查询。</>,
     stats: <>左边是总时间比，右边是每一闸过了多少条。<kbd>1</kbd> <kbd>2</kbd> 切换 JOB 和 CEB。</>,
+    datasets: <>JOB 与 CEB 各是什么、从哪来、在这次实验里扮演什么角色。</>,
+    service: <>数据库是否可达、当前会话和扩展都在这里。取消只停掉那条查询。</>,
+    sql: <>选一条 JOB 或 CEB 原语句，在这台库上对照默认计划和各条连接顺序。冻结的总时间仍在{link("stats/JOB", "统计")}。</>,
     literature: <>这些论文是这条技术线的来处。</>,
     path: <>实验按这些步骤走到现在的数字。</>,
     result: <>点一根竖条，只强调这一档。点一行，原位展开，再决定要不要打开那条查询。</>,
@@ -202,7 +209,8 @@ export function App() {
 
   function chipAct() {
     const current = placeRef.current;
-    if (current.section === "query") openQuery(current.benchmark, current.query, "flow");
+    if (current.section === "service" || current.section === "sql") go("stats/JOB", "已打开统计");
+    else if (current.section === "query") openQuery(current.benchmark, current.query, "flow");
     else if (current.section === "flow") go(`schema/${current.table}`, "已打开这张表");
     else openQuery(current.benchmark, current.query);
   }
@@ -290,7 +298,7 @@ export function App() {
   });
 
   const technical = place.section === "schema" || place.section === "query" || place.section === "flow";
-  const chipVerb = place.section === "query" ? "看流程" : place.section === "flow" ? "看表" : "打开";
+  const chipVerb = place.section === "query" ? "看流程" : place.section === "flow" ? "看表" : place.section === "service" || place.section === "sql" ? "看统计" : "打开";
   const snap = snapshot.data;
   const paletteApi: PaletteApi = {
     go,
@@ -352,6 +360,17 @@ export function App() {
         return query ? <Flow query={query} rule={snap.rule} /> : <IdleMark label="没有这条查询" detail="目录里找不到当前编号。" />;
       case "stats":
         return <Stats snapshot={snap} benchmark={place.stats} dropQ80={dropQ80} onDropQ80={setDropQ80} onBenchmark={(benchmark) => go(`stats/${benchmark}`, `已改看 ${benchmark}`)} />;
+      case "datasets":
+        return <Datasets snapshot={snap} catalog={catalog.data!} onOpen={(hash) => go(hash)} />;
+      case "service":
+        return dockerSurface ? <ServiceView /> : null;
+      case "sql":
+        if (!dockerSurface) return null;
+        if (catalog.status === "error") {
+          return <ErrorState title="查询目录没有读到" detail="/data/catalog.json 没有返回。没有它就对不上 JOB 和 CEB 的原语句。" onAction={catalog.reload} />;
+        }
+        if (!catalog.data) return <SkeletonView label="读取查询目录" />;
+        return <SqlConsole catalog={catalog.data} benchmark={place.benchmark} queryId={place.query} />;
       case "literature":
         return <Literature snapshot={snap} />;
       case "path":
@@ -422,7 +441,7 @@ export function App() {
             }}
           />
         )}
-        {chord && <p className="chord">再按一个键：o 总览，q 查询，s 结构，f 流程，t 统计，r 结果，l 文献，p 路径，b 边界</p>}
+        {chord && <p className="chord">再按一个键：{SECTIONS.map((item) => `${item[3]} ${item[1]}`).join("，")}</p>}
         {undo.toast && <Toast toast={undo.toast} onUndo={undo.undo} />}
       </div>
     </UndoProvider>

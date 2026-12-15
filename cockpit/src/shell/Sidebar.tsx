@@ -26,11 +26,10 @@ export function Sidebar({
     <aside className="side-nav" aria-label="侧栏">
       <div className="side-head">
         <div className="mark">
-          <span className="mark-glyph" aria-hidden="true">
-            Q
-          </span>
-          <span>
-            QALGO <small>DB-OPT</small>
+          <img className="mark-glyph" src="/logo.png" width={36} height={36} alt="" />
+          <span className="mark-name">
+            量子退火
+            <small>数据库查询优化演示</small>
           </span>
         </div>
         <button type="button" className="side-toggle" onClick={onToggle} aria-label={collapsed ? "展开侧栏" : "折叠侧栏"} aria-pressed={collapsed} title="折叠侧栏  [">

@@ -1,6 +1,7 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Check, CloseCircle, Keyboard, Loader, Undo } from "reicon-react";
 import { Kbd } from "../marks";
+import { dockerSurface } from "../surface";
 import type { Place } from "./place";
 
 export type Load = "loading" | "ok" | "error";
@@ -32,10 +33,41 @@ export function StatusBar({
   onHelp: () => void;
 }) {
   const [ruleOpen, setRuleOpen] = useState(false);
-  const context = place.section === "schema" ? `表 ${place.table}` : place.section === "stats" ? place.stats : `${place.benchmark} ${place.query}`;
+  const [postgres, setPostgres] = useState<Load | null>(dockerSurface ? "loading" : null);
+  useEffect(() => {
+    if (!dockerSurface) return undefined;
+    let stop = false;
+    const tick = () => {
+      fetch("/api/status", { cache: "no-store" })
+        .then((response) => response.json())
+        .then((body: { postgres?: { ok?: boolean } }) => {
+          if (!stop) setPostgres(body.postgres?.ok ? "ok" : "error");
+        })
+        .catch(() => {
+          if (!stop) setPostgres("error");
+        });
+    };
+    tick();
+    const id = window.setInterval(tick, 8000);
+    return () => {
+      stop = true;
+      window.clearInterval(id);
+    };
+  }, []);
+  const context =
+    place.section === "schema"
+      ? `表 ${place.table}`
+      : place.section === "stats"
+        ? place.stats
+        : place.section === "service"
+          ? "服务"
+          : place.section === "sql"
+            ? "SQL"
+            : `${place.benchmark} ${place.query}`;
   return (
     <footer className="statusbar">
       <Dot name="快照" state={loads.snapshot} />
+      {postgres && <Dot name="数据库" state={postgres} />}
       <span className="st-hide-s">
         <Dot name="目录" state={loads.catalog} />
       </span>
