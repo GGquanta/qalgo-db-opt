@@ -50,7 +50,7 @@ export function SchemaView({
             <path d={leader.d} fill="none" stroke="currentColor" strokeWidth="1" />
           </svg>
         )}
-        <div className="map-wrap">
+        <div className="map-wrap panel dots">
           <svg className="map" viewBox="0 0 1000 540" role="img" aria-label="IMDb 表关系">
             {schema.foreign_keys.map((edge) => {
               const from = byName.get(edge.from);
@@ -78,9 +78,19 @@ export function SchemaView({
                   key={table.name}
                   className={dim ? "node dim" : on ? "node on" : "node"}
                   transform={`translate(${table.x} ${table.y})`}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={`${table.name}，${compact(table.rows)} 行`}
+                  aria-pressed={on}
                   onClick={() => onTable(table.name)}
+                  onKeyDown={(event) => {
+                    if (event.key === "Enter" || event.key === " ") {
+                      event.preventDefault();
+                      onTable(table.name);
+                    }
+                  }}
                 >
-                  <rect width={NODE_W} height={NODE_H} />
+                  <rect width={NODE_W} height={NODE_H} rx="6" />
                   <text className="name" x={NODE_W / 2} y="14">
                     {table.name}
                   </text>
@@ -91,7 +101,7 @@ export function SchemaView({
               );
             })}
           </svg>
-          <p className="caption">
+          <p className="caption map-note">
             {query ? `点亮的是 ${query.benchmark} ${query.id}。` : "21 张表都点亮。"}
             {schema.fk_note}
           </p>
@@ -133,7 +143,7 @@ function useSchemaLeader(ref: { current: HTMLDivElement | null }, selected: Sche
     const desk = ref.current;
     if (!desk) return;
     const measure = () => {
-      if (window.innerWidth < 1280) {
+      if (desk.getBoundingClientRect().width < 900) {
         setLeader(null);
         return;
       }

@@ -1,0 +1,86 @@
+/* Hallmark · theme: Cobalt (light) · genre: modern-minimal · scope: app · shape: app screen · accent: electric cobalt #2156f5 · v2.0.0 */
+/* critique: P4 H4 E4 S4 R4 V4 · weakest: R, the dial stays because each tick is one query */
+@font-face {
+  font-family: Allo;
+  src: url("/fonts/AlloVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "OPPO Sans 4.0";
+  src: url("https://openfs.oppomobile.com/ssi/font/OPPOSans4.0.min.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* paper */
+  --paper: #f8fafd;
+  --paper-2: #eef2f8;
+  --paper-3: #e3e9f2;
+  --bg: var(--paper-2);
+  --plate: var(--paper);
+  /* ink */
+  --ink: #0f1a2e;
+  --dim: #3d4d68;
+  --faint: #5d6c86;
+  --line: #d5ddea;
+  --line-strong: #b3bfd3;
+  /* signal */
+  --accent: #2156f5;
+  --accent-2: #8fb0ff;
+  --accent-deep: #1740c2;
+  --accent-edge: #0f2f94;
+  --accent-wash: #e6edff;
+  --accent-ink: #ffffff;
+  /* state */
+  --good: #00a58a;
+  --good-ink: #00715d;
+  --good-wash: #dff5f0;
+  --bad: #e0245e;
+  --bad-ink: #b8124a;
+  --bad-wash: #fde6ed;
+  --warn: #e39b0b;
+  --warn-ink: #86560a;
+  --warn-wash: #fdf1d8;
+  --quiet: #7d8aa3;
+  /* graphite (code) */
+  --graphite: #141c2b;
+  --graphite-2: #1d2840;
+  --graphite-ink: #e4eaf6;
+  --graphite-muted: #8e9bb5;
+  --graphite-rule: #2b3855;
+  /* keys */
+  --key-face: #fdfeff;
+  --key-edge: #c3cddd;
+  --hover: color-mix(in srgb, var(--accent) 7%, transparent);
+  --scrim: color-mix(in srgb, var(--ink) 28%, transparent);
+  /* depth */
+  --shadow-card: 0 1px 2px color-mix(in srgb, var(--ink) 7%, transparent);
+  --shadow-pop: 0 12px 32px -8px color-mix(in srgb, var(--ink) 28%, transparent), 0 2px 6px color-mix(in srgb, var(--ink) 10%, transparent);
+  --shadow-key: 0 3px 0 0 var(--key-edge), 0 6px 8px -4px color-mix(in srgb, var(--ink) 25%, transparent);
+  --shadow-key-accent: 0 3px 0 0 var(--accent-edge), 0 6px 8px -4px color-mix(in srgb, var(--accent-deep) 55%, transparent);
+  --shadow-key-press: inset 0 1px 2px color-mix(in srgb, var(--ink) 18%, transparent);
+  /* type */
+  --font-body: "OPPO Sans 4.0", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-display: Allo, "OPPO Sans 4.0", "PingFang SC", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono Variable", ui-monospace, "SF Mono", Menlo, monospace;
+  /* shape + motion */
+  --radius: 8px;
+  --radius-input: 6px;
+  --cut: 12px;
+  --side-w: 232px;
+  --ease: cubic-bezier(0.2, 0, 0, 1);
+  --dur-micro: 120ms;
+  --dur-short: 200ms;
+  --dur-long: 320ms;
+  --z-side: 10;
+  --z-top: 12;
+  --z-pop: 30;
+  --z-toast: 40;
+  color-scheme: light;
+  font-size: 16px;
+}

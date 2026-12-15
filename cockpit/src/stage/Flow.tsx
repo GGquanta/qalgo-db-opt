@@ -1,6 +1,7 @@
 import { useState } from "react";
+import { Check, CloseCircle } from "reicon-react";
 import { duration, methodName, times } from "../format";
-import { RuleNote } from "../marks";
+import { Panel, RuleNote } from "../marks";
 import type { CatalogQuery } from "../types";
 import { JoinPlayer } from "./JoinTree";
 import { QuboBand } from "./QuboBand";
@@ -27,6 +28,7 @@ export function Flow({ query, rule }: { query: CatalogQuery; rule: string }) {
     ["不同于贪心", method ? !method.same_goo : query.replay?.label !== "goo"],
     ["速度 ≥ 80%", speed != null && speed >= 0.8],
   ] as const;
+  const passed = gates.filter((item) => item[1]).length;
 
   const names = model.names;
   const last = Math.max(names.length - 1, 0);
@@ -36,25 +38,21 @@ export function Flow({ query, rule }: { query: CatalogQuery; rule: string }) {
       <div className="section-head">
         <div>
           <h2>
-            流程 · {query.benchmark} {query.id}
+            流程 · <span className="mono">{query.benchmark} {query.id}</span>
           </h2>
-            <RuleNote text={rule} />
+          <RuleNote text={rule} />
         </div>
-        <span className="caption">{query.played ? methodName(query.played) : "默认计划"}</span>
+        <span className="badge">{query.played ? methodName(query.played) : "默认计划"}</span>
       </div>
-      <div>
-        <div className="process" aria-hidden="true">
+      <Panel title="五段流水线" desc="播放连接顺序，流水线停在对应阶段。">
+        <ol className="pipeline" aria-label="流程阶段">
           {PHASES.map((item, index) => (
-            <i key={item[0]} className={index === phase ? "on" : ""} />
+            <li key={item[0]} className={index < phase ? "done" : index === phase ? "on" : ""} aria-current={index === phase ? "step" : undefined}>
+              <span className="pipe-no mono">{index + 1}</span>
+              <span className="pipe-name">{item[0]}</span>
+            </li>
           ))}
-        </div>
-        <div className="process-labels">
-          {PHASES.map((item, index) => (
-            <span key={item[0]} className={index === phase ? "on" : ""}>
-              {item[0]}
-            </span>
-          ))}
-        </div>
+        </ol>
         <p className="caption process-copy">
           {PHASES[phase][1]}
           {phase === 0
@@ -65,9 +63,9 @@ export function Flow({ query, rule }: { query: CatalogQuery; rule: string }) {
                 ? ` 默认 ${defaultMs == null ? "—" : duration(defaultMs)}${speed == null ? "" : `，倍数 ${times(speed)}`}。`
                 : ""}
         </p>
-      </div>
+      </Panel>
       <section className="grid two">
-        <article className="plate">
+        <Panel title="连接顺序回放" desc="按解码后的别名顺序一步步加入。">
           <JoinPlayer
             names={model.names}
             steps={model.steps}
@@ -76,18 +74,23 @@ export function Flow({ query, rule }: { query: CatalogQuery; rule: string }) {
             resetKey={`${query.benchmark}-${query.id}-flow`}
             onStep={setStep}
           />
-        </article>
-        <article className="plate">
-          <div className="kicker">变量带</div>
-          <QuboBand query={query} step={step} />
-          <div className="gates">
-            {gates.map(([label, on]) => (
-              <span key={label} className={on ? "on" : ""}>
-                {label}
-              </span>
-            ))}
-          </div>
-        </article>
+        </Panel>
+        <div className="grid">
+          <Panel title="变量带" desc="每一列是一个连接步。">
+            <QuboBand query={query} step={step} />
+          </Panel>
+          <Panel title="五道闸" desc={`通过 ${passed} / 5。全部通过才进入路由。`}>
+            <ul className="gate-list">
+              {gates.map(([label, on]) => (
+                <li key={label} className={on ? "pass" : "stop"}>
+                  {on ? <Check size={14} weight="Outline" /> : <CloseCircle size={14} weight="Outline" />}
+                  <span>{label}</span>
+                  <b>{on ? "通过" : "未过"}</b>
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        </div>
       </section>
     </div>
   );

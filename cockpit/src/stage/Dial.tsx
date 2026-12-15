@@ -60,20 +60,20 @@ export function Dial({
               y1={start.y}
               x2={end.x}
               y2={end.y}
-              stroke={hot || item.lit ? "var(--amber)" : "var(--faint)"}
+              stroke={hot ? "var(--ink)" : item.lit ? (item.speedup >= 1 ? "var(--accent)" : "var(--bad)") : "var(--line-strong)"}
               strokeWidth={heavy ? 1.75 : item.lit ? 1.25 : 1}
             />
           );
         })}
-        <circle cx="280" cy="280" r="214" fill="none" stroke="rgba(18,32,51,0.14)" strokeWidth="1" />
+        <circle cx="280" cy="280" r="214" fill="none" stroke="var(--line)" strokeWidth="1" />
         <circle
           className={draw ? "dial-arc draw" : "dial-arc"}
           cx="280"
           cy="280"
           r="214"
           fill="none"
-          stroke="var(--amber)"
-          strokeWidth="1.5"
+          stroke="var(--accent)"
+          strokeWidth="2"
           strokeDasharray={`${length} ${round}`}
           transform="rotate(-90 280 280)"
           style={{ ["--len" as string]: String(length) }}
@@ -82,7 +82,7 @@ export function Dial({
           }}
         />
         <path id="dial-spec" d="M280,280 m-188,0 a188,188 0 1,1 376,0 a188,188 0 1,1 -376,0" fill="none" />
-        <text fill="rgba(18,32,51,0.45)" fontSize="11" letterSpacing="0" fontFamily="Allo, sans-serif">
+        <text fill="var(--faint)" fontSize="11" letterSpacing="0" fontFamily="var(--font-mono)">
           <textPath href="#dial-spec">{spec}</textPath>
         </text>
         {queries.map((item, index) => (
