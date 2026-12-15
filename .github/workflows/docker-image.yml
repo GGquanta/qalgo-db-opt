@@ -1,4 +1,5 @@
-# 公开仓库的镜像打包。推送到 ghcr.io/<owner>/<repo>，仓库公开后把包设为公开。
+# 公开仓库的镜像打包。推送到 ghcr.io/<owner>/<repo>。
+# 容器包默认是私有的，而且没有修改可见性的接口；第一次需要在包设置里改成 Public。
 # 镜像在构建时装入 IMDb，只出 linux/amd64。请放在公开仓库的 ubuntu-latest 上跑。
 
 name: 打包 Docker 镜像
@@ -103,26 +104,33 @@ jobs:
           provenance: ${{ github.event_name != 'pull_request' && 'mode=max' || 'false' }}
           sbom: ${{ github.event_name != 'pull_request' }}
 
-      - name: 公开镜像包
+      - name: 确认镜像包公开
         if: github.event_name != 'pull_request' && github.repository_visibility == 'public'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           pkg="${GITHUB_REPOSITORY#*/}"
           pkg="${pkg,,}"
-          for attempt in 1 2 3 4 5 6; do
-            if gh api --method PATCH \
-              -H "Accept: application/vnd.github+json" \
-              "/user/packages/container/${pkg}/visibility" \
-              -f visibility=public; then
-              echo "镜像包 ${pkg} 已公开"
-              exit 0
-            fi
-            echo "第 ${attempt} 次设置公开失败，10 秒后重试"
-            sleep 10
-          done
-          echo "无法把 GHCR 包设为公开：/user/packages/container/${pkg}/visibility"
-          exit 1
+          settings="https://github.com/${GITHUB_REPOSITORY}/pkgs/container/${pkg}/settings"
+          visibility="$(gh api -H "Accept: application/vnd.github+json" \
+            "/users/${GITHUB_REPOSITORY_OWNER}/packages/container/${pkg}" \
+            --jq '.visibility' 2>/dev/null || true)"
+          if [ "${visibility}" = "public" ]; then
+            echo "镜像包 ${pkg} 已公开"
+            exit 0
+          fi
+          echo "镜像已推送。容器包可见性目前是 ${visibility:-未知}。"
+          echo "GitHub 没有让 Actions 修改容器包可见性的接口。请打开包设置改一次："
+          echo "${settings}"
+          echo "页面底部 Danger Zone → Change visibility → Public。公开后不能再改回私有，之后的推送会保持公开。"
+          echo "::warning title=镜像包还不是公开的::请打开 ${settings} ，把可见性改为 Public。只需要做一次。"
+          {
+            echo "## 请把镜像包改为公开"
+            echo
+            echo "镜像已经在 GHCR。Actions 无法修改容器包的可见性。"
+            echo
+            echo "打开 [包设置](${settings})，在页面底部把可见性改为 **Public**。只需要做一次。"
+          } >> "${GITHUB_STEP_SUMMARY}"
 
       - name: 写入摘要
         if: github.event_name != 'pull_request'
