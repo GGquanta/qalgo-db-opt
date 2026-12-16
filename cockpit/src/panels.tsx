@@ -2,6 +2,8 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode }
 import { Layer } from "reicon-react";
 import { EmptyState, Missing, Panel, Proportion, RuleNote, Segmented, SignalStrip } from "./marks";
 import { Highlights } from "./highlights";
+import { ImagePull } from "./stage/ImagePull";
+import { Intro } from "./stage/Intro";
 import { DatasetsEntry } from "./datasets";
 import { Dial, dialQueries, dialShouldDraw } from "./stage/Dial";
 import { SequencePlayer } from "./stage/JoinTree";
@@ -97,6 +99,7 @@ export function Overview({
 
   return (
     <div className={enter ? "instrument enter" : "instrument"}>
+      <Intro onOpen={onOpen} />
       <Panel
         title="JOB 速度比信号带"
         desc="每个字符是一条 JOB 查询，从 q1 排到 q113。字符越密越快，▾ 表示比默认慢。点一个字符打开那条查询。"
@@ -176,6 +179,7 @@ export function Overview({
           </div>
         </div>
       </section>
+      <ImagePull />
       <Highlights snapshot={snapshot} onOpen={onOpen} />
       <DatasetsEntry snapshot={snapshot} onOpen={onOpen} />
       <Panel title="冻结六条" desc="这六条的顺序在这次实验里固定下来。每格是速度比，下面是默认和执行时间，细条是执行占默认的比例。" bodyClass="flush">

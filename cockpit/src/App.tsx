@@ -34,8 +34,7 @@ function Intent({ section, go }: { section: SectionId; go: (hash: string) => voi
       {text}
     </button>
   );
-  const text: Record<SectionId, ReactNode> = {
-    overview: <>点一根刻度，打开那条 JOB 查询。左右的数字分别去{link("result", "结果")}、{link("stats/JOB", "统计")}和冻结的 q7。</>,
+  const text: Partial<Record<SectionId, ReactNode>> = {
     schema: <>亮着的表是当前查询用到的。点表名看列，点查询号回到那条查询。</>,
     query: <>左边换查询（<kbd>j</kbd> <kbd>k</kbd>），中间是语句，右边回放连接顺序。按 <kbd>p</kbd> 钉住，<kbd>c</kbd> 复制提示。</>,
     flow: <>播放走到哪，上面五个方块就停在哪。变量带和五道闸跟着这条查询。</>,
@@ -48,7 +47,9 @@ function Intent({ section, go }: { section: SectionId; go: (hash: string) => voi
     result: <>点一根竖条，只强调这一档。点一行，原位展开，再决定要不要打开那条查询。</>,
     boundary: <>往后要做的四件事写在这里。数字仍是现在这次实验的。</>,
   };
-  return <p className="intent">{text[section]}</p>;
+  const line = text[section];
+  if (!line) return null;
+  return <p className="intent">{line}</p>;
 }
 
 export function App() {
